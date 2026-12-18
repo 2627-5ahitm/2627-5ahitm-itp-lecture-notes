@@ -15,6 +15,8 @@ icon:github-square[link=https://github.com/2627-5ahitm/2627-5ahitm-itp-lecture-n
 icon:home[link=http://edufs.edu.htl-leonding.ac.at/~t.stuetz/hugo/2021/01/lecture-notes/]
 endif::backend-html5[]
 
+TIP: link:testvorbereitung.html[Testvorbereitung: UML, Pflichtenheft, KI-Agenten]
+
 == 2026-09-22
 
 === AI Best Practise

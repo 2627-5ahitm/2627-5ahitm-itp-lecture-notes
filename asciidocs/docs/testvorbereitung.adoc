@@ -1,0 +1,165 @@
+= Testvorbereitung: UML, Pflichtenheft, KI-Agenten
+Thomas Stütz
+1.0.0, 2026-12-18
+:icons: font
+:experimental:
+:sectnums:
+:docinfo: shared
+ifndef::imagesdir[:imagesdir: images]
+:toc: left
+:toc-title: Inhalt
+:outcomes: governance-stakeholders-goals/index.html#_outputs_outcomes_and_benefits
+:cur: https://htl-leonding-college.github.io/curriculum-syp3/modules
+ifdef::backend-html5[]
+icon:file-text-o[link=https://github.com/2627-5ahitm/2627-5ahitm-itp-lecture-notes/blob/main/asciidocs/docs/{docname}.adoc] ‏ ‏ ‎
+icon:github-square[link=https://github.com/2627-5ahitm/2627-5ahitm-itp-lecture-notes] ‏ ‏ ‎
+icon:home[link=index.html]
+endif::backend-html5[]
+
+Diese Seite ist ein Verzeichnis: Sie sagt, wo der Stoff steht.
+
+* *Maturakatalog*: der Katalog „Maturafragen Haupttermin für Schüler“ (2026), zitiert
+  mit der Nummer der Frage
+* *Curriculum*: die Module des 3. Jahrgangs, auf Englisch. Am Ende jedes Moduls steht
+  eine Tabelle mit den deutschen und englischen Begriffen.
+* *Lecture Notes*: die link:index.html[Mitschrift dieser Klasse]
+
+== UML: Klassen- und Objektdiagramm
+
+[cols="2,3",options="header"]
+|===
+|Stoff |Wo
+
+|Wozu UML, Einordnung der Diagrammarten
+|{cur}/uml-overview/index.html[UML diagram types and when to use them^]
+
+|Domänenmodell (Domain Object Model, DOM)
+|{cur}/uml-class-object/index.html#_the_domain_object_model[The domain object model^] +
+{cur}/uml-class-object/index.html#_what_does_not_belong_in_a_dom[What does not belong in a DOM^] +
+Maturakatalog Nr. 11, mögliche Frage 1
+
+|Klasse, Attribut, Assoziation, Multiplizität
+|{cur}/uml-class-object/index.html#_class_and_attribute[Class and attribute^] +
+{cur}/uml-class-object/index.html#_association_name_and_multiplicity[Association, name and multiplicity^]
+
+|Komposition und Aggregation
+|{cur}/uml-class-object/index.html#_composition_and_aggregation[Composition and aggregation^]
+
+|Vererbung (Generalisierung), Aufzählung
+|{cur}/uml-class-object/index.html#_generalisation_inheritance[Generalisation^] +
+{cur}/uml-class-object/index.html#_enumeration[Enumeration^]
+
+|Assoziationsklasse
+|{cur}/uml-class-object/index.html#_association_class[Association class^]
+
+|Alle Beziehungsarten im Überblick
+|{cur}/uml-class-object/index.html#_relationship_types_at_a_glance[Relationship types at a glance^]
+
+|Objektdiagramm
+|{cur}/uml-class-object/index.html#_object_diagram[Object diagram^]
+
+|Zum Üben
+|{cur}/uml-class-object/exercises.html[Übungen mit Lösungen^] +
+{cur}/uml-class-object/questions.html[Fragen mit Antworten^]
+|===
+
+== Pflichtenheft
+
+[IMPORTANT]
+====
+Für den Test gilt die *Gliederung aus dem Maturakatalog, Nr. 11 a*. Sie entspricht der
+link:sysspec.html[Vorlage für das Pflichtenheft]. Das Curriculum des 3. Jahrgangs gliedert
+nach dem Schulbuch und hat kein eigenes Kapitel „Problemstellung“.
+
+Das Pflichtenheft beschreibt das *WAS*, nicht das *WIE* (Maturakatalog Nr. 11 d).
+====
+
+[cols="2,3",options="header"]
+|===
+|Stoff |Wo
+
+|Unterscheidung von Ausgangssituation, Istzustand, Problemstellung,
+Aufgabenstellung (Ergebnis) und Zielen
+|Maturakatalog Nr. 11 a
+
+|Ausgefülltes Beispiel zu jedem dieser Punkte (Tierheim)
+|Maturakatalog Nr. 12 a
+
+|Ergebnis und Ziel: Leistung und Wirkung der Leistung
+|Maturakatalog Nr. 11, mögliche Frage 3 +
+{cur}/{outcomes}[Outputs, outcomes and benefits^]
+(_output_ = Ergebnis, _outcome_ = Wirkung)
+
+|Ziele messbar machen, Zielhierarchie, Zielbeziehungen
+|Maturakatalog Nr. 4 +
+{cur}/governance-stakeholders-goals/index.html#_operationalising_goals_the_goal_hierarchy[Operationalising goals^] +
+{cur}/governance-stakeholders-goals/index.html#_how_goals_relate_to_each_other[How goals relate to each other^]
+
+|Funktionale und nichtfunktionale Anforderungen
+|Maturakatalog Nr. 12 b +
+{cur}/sdd-why-specs/index.html#_functional_and_non_functional_live_in_chapter_4[Functional and non-functional^] +
+{cur}/sdd-why-specs/index.html#_the_catalogue_of_non_functional_characteristics_isoiec_25010[ISO/IEC 25010^]
+
+|Lastenheft und Pflichtenheft
+|{cur}/sdd-why-specs/index.html#_requirements_specification_and_functional_specification[Requirements specification and functional specification^]
+
+|Pflichtenheft und Spec-Driven Development
+|Maturakatalog Nr. 11, mögliche Fragen 6 und 7
+
+|Zum Üben
+|{cur}/governance-stakeholders-goals/exercises.html[Übungen zu Zielen^] +
+{cur}/governance-stakeholders-goals/questions.html[Fragen zu Zielen^] +
+{cur}/sdd-why-specs/questions.html[Fragen zu Anforderungen^]
+|===
+
+== Arbeiten mit KI-Agenten
+
+[cols="2,3",options="header"]
+|===
+|Stoff |Wo
+
+|Vibe Coding und Software Engineering
+|Maturakatalog Nr. 31 a +
+{cur}/ai-overview/index.html#_vibe_coding_or_software_engineering[Vibe coding or software engineering^]
+
+|Die fünf Stufen der Arbeit mit KI-Agenten
+|Maturakatalog Nr. 31 a +
+{cur}/ai-overview/index.html#_the_five_stages[The five stages^]
+
+|Anweisungsdateien, Skills, Commands, MCP-Server, Berechtigungen
+|Maturakatalog Nr. 31 b +
+{cur}/ai-overview/index.html#_where_an_agent_gets_its_instructions[Where an agent gets its instructions^] +
+link:index.html#_procedurales[Lecture Notes 2026-09-22, Procedurales]
+
+|Tokens, Kontext, Prompt Engineering
+|link:index.html#_ai_best_practise[Lecture Notes 2026-09-22, AI Best Practise]
+
+|Memory, Continuations
+|link:index.html#_wissen[Lecture Notes 2026-09-22, Wissen] +
+{cur}/ai-tutorial-local/index.html#_task_3_the_continuation_cycle[The continuation cycle^]
+
+|Sitzungen mit tmux und `/remote-control`
+|link:index.html#_2026_09_29[Lecture Notes 2026-09-29] +
+{cur}/ai-tutorial-local/index.html[Tutorial: an agent session on your own machine^]
+
+|git worktrees
+|link:index.html#_2026_10_20[Lecture Notes 2026-10-20] +
+{cur}/ai-tutorial-graph/index.html#_task_2_worktrees_by_hand[Worktrees by hand^]
+
+|Ralph-Loop
+|link:index.html#_ralph_loop[Lecture Notes 2026-11-24, Ralph-Loop] +
+{cur}/ai-tutorial-ralph-loop/index.html[Tutorial: a Ralph loop with any agent^]
+
+|Spec-Driven Development mit OpenSpec
+|Maturakatalog Nr. 31 c +
+link:index.html#_spec_driven_development_sdd[Lecture Notes 2026-09-22, Spec-Driven Development] +
+{cur}/sdd-openspec-artifacts/index.html[The artefacts of spec-driven development^]
+
+|Eigene Verantwortung
+|Maturakatalog Nr. 31, mögliche Frage 3 +
+{cur}/ai-overview/index.html#_what_stays_with_you[What stays with you^]
+
+|Zum Üben
+|{cur}/ai-overview/questions.html[Fragen zur Übersicht^] +
+{cur}/sdd-openspec-artifacts/questions.html[Fragen zu OpenSpec^]
+|===
