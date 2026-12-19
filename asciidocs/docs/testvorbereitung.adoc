@@ -1,9 +1,10 @@
-= Testvorbereitung: UML, Pflichtenheft, KI-Agenten
+= Testvorbereitung: UML, Pflichtenheft, KI-Agenten, Docker, Kubernetes
 Thomas Stütz
-1.0.0, 2026-12-18
+1.1.0, 2026-12-19
 :icons: font
 :experimental:
 :sectnums:
+:source-highlighter: rouge
 :docinfo: shared
 ifndef::imagesdir[:imagesdir: images]
 :toc: left
@@ -16,7 +17,8 @@ icon:github-square[link=https://github.com/2627-5ahitm/2627-5ahitm-itp-lecture-n
 icon:home[link=index.html]
 endif::backend-html5[]
 
-Diese Seite ist ein Verzeichnis: Sie sagt, wo der Stoff steht.
+Für UML, Pflichtenheft und KI-Agenten ist diese Seite ein Verzeichnis: Sie sagt, wo der
+Stoff steht. Docker und Kubernetes sind zusätzlich hier erklärt.
 
 * *Maturakatalog*: der Katalog „Maturafragen Haupttermin für Schüler“ (2026), zitiert
   mit der Nummer der Frage
@@ -162,4 +164,903 @@ link:index.html#_spec_driven_development_sdd[Lecture Notes 2026-09-22, Spec-Driv
 |Zum Üben
 |{cur}/ai-overview/questions.html[Fragen zur Übersicht^] +
 {cur}/sdd-openspec-artifacts/questions.html[Fragen zu OpenSpec^]
+|===
+
+=== Frage: tmux
+
+Was ist tmux, und warum verwendet man es?
+
+.Antwort
+[%collapsible]
+====
+*Was es ist:* tmux ist ein _Terminal-Multiplexer_. In einem einzigen Terminal laufen damit
+mehrere Sitzungen (_sessions_) mit Fenstern (_windows_) und geteilten Bereichen (_panes_).
+Die Sitzung gehört nicht zum Terminalfenster, sondern läuft im Hintergrund auf dem Rechner,
+auf dem tmux gestartet wurde.
+
+*Warum man es verwendet:*
+
+* Die Sitzung *läuft weiter*, wenn man das Terminal schließt oder die SSH-Verbindung
+  abreißt. Ein KI-Agent arbeitet auf einem entfernten Rechner also weiter, auch wenn der
+  Laptop zugeklappt ist.
+* Man kann sich *jederzeit wieder verbinden*, auch von einem anderen Gerät aus.
+* *Mehrere Agenten* laufen nebeneinander, jeder in einer eigenen benannten Sitzung.
+
+Einen Neustart des Rechners überlebt eine Sitzung nicht.
+
+[source,bash]
+----
+tmux new -s devbox       # neue Sitzung mit dem Namen devbox
+                         # Ctrl-b, dann d: Sitzung verlassen, sie läuft weiter
+tmux ls                  # Sitzungen auflisten
+tmux attach -t devbox    # wieder verbinden
+----
+====
+
+== Docker
+
+Dieses Kapitel fasst die Grundlagen zusammen, auf denen Kubernetes aufbaut.
+
+[IMPORTANT]
+====
+Teststoff sind die Begriffe, der Vergleich von Container und virtueller Maschine sowie
+Volume und Bind Mount. Der Abschnitt <<docker-nicht-teststoff,Zum Vertiefen>> ist *nicht
+Teststoff* und deshalb eingeklappt.
+====
+
+=== Die Begriffe
+
+[cols="1,3",options="header"]
+|===
+|Begriff |Bedeutung
+
+|*Image*
+|Ein unveränderliches Paket aus einer Anwendung und allem, was sie zum Laufen braucht.
+Es ist die Vorlage, aus der Container gestartet werden.
+
+|*Container*
+|Eine laufende Instanz eines Images: ein Prozess des Hosts, der von den anderen
+abgeschottet ist und seine Umgebung mitbringt.
+
+|*Dockerfile*
+|Die Textdatei, die beschreibt, wie ein Image gebaut wird. Sie liegt im Repository.
+
+|*Layer* (Schicht)
+|Ein Image besteht aus Schichten. Docker baut beim nächsten Mal nur ab der ersten
+Schicht neu, deren Eingaben sich geändert haben.
+
+|*Registry*
+|Der Ort, an dem Images abgelegt und geholt werden, zB Docker Hub oder `ghcr.io`
+
+|*Tag*
+|Die Versionsangabe eines Images, zB `postgres:16.4-alpine`. Ohne Angabe gilt `latest`.
+Das ist keine feste Version, sondern ein Name, der immer wieder auf ein anderes Image
+zeigen kann.
+|===
+
+Image und Container verhalten sich wie Klasse und Objekt: Aus einem Image entstehen
+beliebig viele Container. Was ein Container in sich selbst ändert, ist mit ihm weg, wenn
+er gelöscht wird.
+
+=== Container und virtuelle Maschine
+
+[cols="1,1,1",options="header"]
+|===
+| |Virtuelle Maschine |Container
+
+|Betriebssystemkern
+|eigener
+|der des Hosts
+
+|Start
+|dauert merklich, ein ganzes Betriebssystem fährt hoch
+|meist unter einer Sekunde, nur ein Prozess startet
+
+|Platz und Speicher
+|ein vollständiges Gastsystem
+|die Anwendung und ihre Bibliotheken
+
+|Abschottung
+|stärker
+|schwächer, weil der Kern geteilt wird
+|===
+
+=== Daten: Volume und Bind Mount
+
+[cols="1,2,2",options="header"]
+|===
+| |Volume |Bind Mount
+
+|Was
+|ein Speicherbereich, den Docker selbst verwaltet
+|ein Verzeichnis des Hosts, das in den Container eingehängt wird
+
+|Wofür
+|Daten, die den Container überleben, zB die einer Datenbank
+|Dateien, die man am Host bearbeitet, zB Quelltext beim Entwickeln
+
+|Beispiel
+|`-v pgdata:/var/lib/postgresql/data`
+|`-v ./src:/app/src`
+
+|Nachteil
+|am Host nicht direkt sichtbar
+|hängt vom Pfad und von den Rechten am Host ab; der Container kann Dateien des Hosts
+verändern
+|===
+
+[#docker-nicht-teststoff]
+=== Zum Vertiefen (nicht Teststoff)
+
+.Vom Dockerfile zum Container, Befehle (nicht Teststoff)
+[%collapsible]
+====
+Gekürzt aus dem
+https://github.com/2627-5ahitm/ai-cloud-demo/blob/main/apps/vehicle/Dockerfile[Dockerfile
+des Demoprojekts^]:
+
+[source,dockerfile]
+----
+FROM eclipse-temurin:21-jre            # <1>
+WORKDIR /deployments                   # <2>
+COPY quarkus-app/lib/ lib/             # <3>
+COPY quarkus-app/ ./                   # <4>
+USER 1001                              # <5>
+EXPOSE 8080                            # <6>
+ENTRYPOINT ["java", "-jar", "quarkus-run.jar"]  # <7>
+----
+<1> das Basis-Image, mit Version
+<2> das Arbeitsverzeichnis für alles Weitere
+<3> zuerst die Bibliotheken: Sie ändern sich selten, die Schicht wird wiederverwendet
+<4> danach die Anwendung: Sie ändert sich bei jedem Build
+<5> nicht als root laufen
+<6> dokumentiert den Port, öffnet ihn aber *nicht*
+<7> der Befehl, der beim Start des Containers läuft
+
+[source,bash]
+----
+docker build -t vehicle:1.0.0 .                       # Image bauen
+docker run -d --name vehicle -p 8080:8080 vehicle:1.0.0   # Container starten
+docker ps -a                                          # Container auflisten, auch gestoppte
+docker logs vehicle                                   # Ausgabe des Programms
+docker exec -it vehicle bash                          # Shell im laufenden Container
+docker stop vehicle && docker rm vehicle              # anhalten und löschen
+----
+
+Bei `-p 8081:8080` steht links der Port des Hosts und rechts der Port im Container.
+====
+
+.Docker Compose (nicht Teststoff)
+[%collapsible]
+====
+Compose beschreibt eine Anwendung aus *mehreren Containern* in einer Datei
+(`compose.yaml`) und startet sie mit einem Befehl, auf *einem* Rechner.
+
+* Die Container erreichen einander über den *Namen des Dienstes*, zB `postgres:5432`,
+  nicht über `localhost`.
+* `docker compose up -d` startet alles im Hintergrund.
+* `docker compose stop` hält die Container an. `docker compose down` löscht Container und
+  Netzwerk, die Volumes bleiben. Erst `down -v` löscht auch die Volumes und damit die Daten.
+====
+
+=== Wo es steht
+
+[cols="2,3",options="header"]
+|===
+|Stoff |Wo
+
+|Image, Container, Registry, Netzwerk
+|{cur}/docker-basics/index.html#_image_container_registry[Image, container, registry^] +
+{cur}/docker-basics/index.html#_not_a_virtual_machine[Not a virtual machine^]
+
+|Dockerfile, Schichten, mehrstufiger Build (nicht Teststoff)
+|{cur}/docker-images/index.html#_the_description_is_the_source[The description is the source^] +
+{cur}/docker-images/index.html#_layers_and_the_cache[Layers and the cache^] +
+{cur}/docker-images/index.html#_multi_stage_builds[Multi-stage builds^]
+
+|Volume und Bind Mount
+|{cur}/docker-volumes-config/index.html#_volumes_and_bind_mounts[Volumes and bind mounts^] +
+link:index.html#_2026_10_05[Lecture Notes 2026-10-05], Arten von Speicher
+
+|Docker Compose (nicht Teststoff)
+|{cur}/compose-basics/index.html[From typed commands to a file^]
+
+|Zum Üben
+|https://htl-leonding-college.github.io/fragenkatalog/#_docker_und_docker_compose[Fragenkatalog: Docker und Docker Compose^] +
+{cur}/docker-basics/questions.html[Fragen zu Docker^] +
+{cur}/docker-images/questions.html[Fragen zu Images^]
+|===
+
+== Kubernetes
+
+[IMPORTANT]
+====
+Teststoff ist der *Kern*: Sollzustand und Istzustand, Pod, Deployment, Service, Ingress,
+ConfigMap und Secret, PersistentVolumeClaim. Der Abschnitt
+<<nicht-teststoff,Zum Vertiefen>> ist *nicht Teststoff* und deshalb eingeklappt.
+====
+
+=== Wozu ein Orchestrator
+
+Docker Compose startet eine Anwendung auf *einem* Rechner. Drei Fragen bleiben offen:
+
+* Der Rechner fällt aus. Wer startet die Anwendung woanders?
+* Die Last steigt. Wer startet weitere Container und verteilt die Anfragen?
+* Ein Container stürzt ab. Wer bemerkt das und ersetzt ihn?
+
+*Orchestrierung* ist der automatische Betrieb von Containern nach einem beschriebenen
+Zielzustand: starten, verteilen, skalieren und ersetzen, meist auf mehreren Rechnern.
+*Kubernetes* (kurz _k8s_) ist der bekannteste Orchestrator.
+
+=== Das Grundprinzip: Sollzustand und Istzustand
+
+[plantuml,k8s-regelkreis,svg]
+----
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+rectangle "**Sollzustand**\nim Manifest beschrieben:\n3 Pods" as T #FAF0D9
+rectangle "**Kubernetes**\nvergleicht laufend" as O #E3ECF8
+rectangle "**Istzustand**\n2 Pods laufen" as A #E4F0E4
+T --> O
+A --> O : "beobachten"
+O --> A : "Unterschied:\n1 Pod starten"
+@enduml
+----
+
+Man sagt Kubernetes nicht, was es tun soll, sondern *was gelten soll*. Kubernetes
+vergleicht den Sollzustand laufend mit dem Istzustand und gleicht Unterschiede aus. Daraus
+folgt die *Selbstheilung*: Wer einen Pod löscht, bekommt einen neuen, solange das
+Deployment einen verlangt.
+
+[cols="1,2,2",options="header"]
+|===
+| |Imperativ |Deklarativ
+
+|Man gibt vor
+|die Schritte
+|den Zustand, der herrschen soll
+
+|Beispiel
+|`kubectl create deployment ...` +
+`kubectl scale ...`
+|`kubectl apply -f vehicle.yaml`
+
+|Folge
+|Das Wissen steckt in der Befehlshistorie.
+|Die Datei liegt im Repository, ist nachvollziehbar und beliebig oft anwendbar.
+|===
+
+=== Cluster und Node
+
+Ein *Cluster* besteht aus mehreren Rechnern, die gemeinsam verwaltet werden und nach
+außen wie ein einziges System wirken. Jeder Rechner darin ist ein *Node* (Knoten). Die
+*Control Plane* entscheidet, auf den *Worker Nodes* laufen die Anwendungen. `kubectl` ist das
+Befehlszeilenwerkzeug, mit dem man dem Cluster den Sollzustand mitteilt.
+
+`minikube` startet einen kleinen Cluster am eigenen Rechner, in dem *ein* Node beide
+Rollen übernimmt. Man kann damit alles ausprobieren, aber keinen Ausfall überstehen. Die
+*LeoCloud* ist ein echter Cluster.
+
+=== Die Objekte im Überblick
+
+Das Beispiel ist die Vehicle-Anwendung aus dem
+https://github.com/2627-5ahitm/ai-cloud-demo/tree/main/apps/vehicle[Demoprojekt^]: ein
+Quarkus-Backend mit einer PostgreSQL-Datenbank.
+
+[plantuml,k8s-objekte,svg]
+----
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+left to right direction
+actor "Browser" as B
+rectangle "Cluster" as NS #F7F8FA {
+  rectangle "**Ingress**\nHostname, Pfad" as I #ECE6F7
+  rectangle "**Service**\nvehicle" as SV #E3ECF8
+  rectangle "**Pod**\nvehicle" as PV #E4F0E4
+  rectangle "**Deployment**\nvehicle" as DV #FAF0D9
+  rectangle "**Service**\npostgres" as SP #E3ECF8
+  rectangle "**Pod**\npostgres" as PP #E4F0E4
+  rectangle "**Secret**\nvehicle-db" as SE #F7E1E1
+  rectangle "**PVC**\npostgres-data" as PC #F0F2F5
+  rectangle "**PV**\nder echte Speicher" as PVOL #F0F2F5
+}
+B --> I
+I --> SV
+SV --> PV
+PV --> SP
+SP --> PP
+PP --> PC
+PC --> PVOL
+DV ..> PV : "hält am Laufen"
+SE ..> PV : "Benutzer,\nPasswort"
+SE ..> PP
+@enduml
+----
+
+[cols="1,3",options="header"]
+|===
+|Objekt |Welche Frage es beantwortet
+
+|*Pod*
+|Was läuft?
+
+|*Deployment*
+|Wie viele gleiche Pods sollen laufen, und in welcher Version?
+
+|*Service*
+|Unter welchem festen Namen sind die Pods im Cluster erreichbar?
+
+|*Ingress*
+|Wie kommt eine HTTP-Anfrage von außen zum richtigen Service?
+
+|*ConfigMap*
+|Welche Einstellungen bekommt die Anwendung?
+
+|*Secret*
+|Welche vertraulichen Einstellungen bekommt sie?
+
+|*PersistentVolumeClaim* (PVC)
+|Welchen dauerhaften Speicher braucht sie?
+
+|*PersistentVolume* (PV)
+|Wo liegt dieser Speicher wirklich?
+|===
+
+=== Das Manifest
+
+Ein *Manifest* ist eine YAML-Datei, die ein oder mehrere Objekte beschreibt. Mehrere
+Objekte in einer Datei trennt `---`. Vier Angaben kommen fast immer vor:
+
+[cols="1,3",options="header"]
+|===
+|Angabe |Bedeutung
+
+|`apiVersion`
+|die Version der Schnittstelle, zB `v1` oder `apps/v1`
+
+|`kind`
+|die Art des Objekts, zB `Deployment`
+
+|`metadata`
+|Name und *Labels* (frei gewählte Etiketten wie `app: vehicle`)
+
+|`spec`
+|der Sollzustand (bei ConfigMap und Secret heißt der Teil `data`)
+|===
+
+=== Pod
+
+Die kleinste Einheit, die Kubernetes startet und ersetzt: *ein Container oder mehrere eng
+zusammengehörige*, die sich eine Netzwerkadresse teilen.
+
+* Pods sind *vergänglich* (_ephemeral_). Ein Pod wird nicht repariert, sondern durch einen
+  neuen ersetzt, mit neuem Namen und neuer IP-Adresse. Was nur in seinem Dateisystem lag,
+  ist verloren.
+* Die Container eines Pods erreichen einander über `localhost` und können sich Volumes
+  teilen.
+* Man legt Pods selten selbst an. Das übernimmt ein Deployment.
+
+=== Deployment
+
+Das *Deployment* beschreibt, welche Pods in welcher Anzahl laufen sollen. Dafür legt es
+ein *ReplicaSet* an, das die Anzahl hält:
+
+Deployment -> ReplicaSet -> Pods -> Container
+
+[source,yaml]
+.vehicle-deployment.yaml (gekürzt)
+----
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vehicle
+spec:
+  replicas: 2                  # <1>
+  selector:
+    matchLabels:
+      app: vehicle             # <2>
+  template:                    # <3>
+    metadata:
+      labels:
+        app: vehicle           # <2>
+    spec:
+      containers:
+        - name: vehicle
+          image: ghcr.io/htl-leonding/vehicle:2026-10-05.2   # <4>
+          ports:
+            - containerPort: 8080
+----
+<1> Anzahl der gleichen Pods
+<2> Am *Label* erkennt das Deployment seine Pods; beide Stellen müssen übereinstimmen.
+<3> ab hier die Vorlage für jeden einzelnen Pod
+<4> das Image mit einer festen Version
+
+* *Skalieren*: `replicas` ändern und neu anwenden. Das ist horizontale Skalierung (mehr
+  Instanzen). Vertikal heißt: mehr Leistung für eine Instanz.
+* *Rolling Update*: Ändert sich das Image, startet Kubernetes neue Pods und beendet die
+  alten erst nach und nach. Die Anwendung bleibt erreichbar.
+* *Rollback*: `kubectl rollout undo deployment/vehicle` kehrt zur vorigen Version zurück.
+* *Strategie `Recreate`*: zuerst den alten Pod beenden, dann den neuen starten. Im
+  Demoprojekt ist das bei PostgreSQL so, weil nie zwei Datenbankprozesse mit denselben
+  Dateien arbeiten dürfen.
+
+.Ein Wort, zwei Bedeutungen
+NOTE: _Deployment_ ist im Projekt eine *Tätigkeit* (eine Version in einer Umgebung in
+Betrieb nehmen) und in Kubernetes ein *Objekt*.
+
+=== Service
+
+Pods kommen und gehen, und jeder neue hat eine andere Adresse. Ein *Service* gibt ihnen
+einen *festen Namen* und verteilt die Anfragen auf alle passenden Pods.
+
+[source,yaml]
+.vehicle-service.yaml
+----
+apiVersion: v1
+kind: Service
+metadata:
+  name: vehicle          # <1>
+spec:
+  selector:
+    app: vehicle         # <2>
+  ports:
+    - port: 80           # <3>
+      targetPort: 8080   # <4>
+----
+<1> der Name, unter dem andere Pods ihn erreichen: `+http://vehicle+`
+<2> alle Pods mit diesem Label gehören dazu
+<3> der Port des Service
+<4> der Port, auf dem das Programm im Container hört
+
+Darum steht in der Konfiguration des Backends `jdbc:postgresql://postgres:5432/db`:
+`postgres` ist der Name des Service der Datenbank.
+
+[cols="1,3",options="header"]
+|===
+|Typ |Erreichbar
+
+|`ClusterIP`
+|nur innerhalb des Clusters. Das ist der Standard und für Datenbanken richtig.
+
+|`NodePort`
+|zusätzlich von außen über einen Port jedes Nodes (normalerweise 30000 bis 32767)
+
+|`LoadBalancer`
+|zusätzlich über eine eigene externe Adresse, die der Cloud-Anbieter bereitstellt
+|===
+
+=== Ingress
+
+Ein *Ingress* leitet HTTP- und HTTPS-Anfragen von außen nach *Hostname und Pfad* an
+Services weiter. So teilen sich viele Anwendungen eine Adresse, und HTTPS wird an einer
+Stelle erledigt.
+
+[source,yaml]
+.vehicle-ingress.yaml (Hostname als Platzhalter)
+----
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: vehicle
+spec:
+  ingressClassName: nginx            # <1>
+  rules:
+    - host: vehicle.example.org      # <2>
+      http:
+        paths:
+          - path: /                  # <3>
+            pathType: Prefix
+            backend:
+              service:
+                name: vehicle        # <4>
+                port:
+                  number: 80
+----
+<1> welcher *Ingress Controller* zuständig ist
+<2> für diesen Hostnamen
+<3> und alle Pfade ab `/`
+<4> geht die Anfrage an diesen Service, nicht direkt an einen Pod
+
+Der Ingress ist nur die Regel. Ausführen muss sie ein *Ingress Controller*, also ein
+Reverse Proxy wie nginx oder Traefik, der im Cluster läuft. Fehlt er, bewirkt der Ingress
+nichts.
+
+Zum Ausprobieren braucht man keinen Ingress: `kubectl port-forward service/vehicle 8080:80`
+öffnet einen Tunnel vom eigenen Rechner, solange der Befehl läuft.
+
+=== ConfigMap und Secret
+
+Dasselbe Image soll in jeder Umgebung laufen. Deshalb stehen Einstellungen nicht im Image,
+sondern in eigenen Objekten:
+
+[cols="1,2,2",options="header"]
+|===
+| |ConfigMap |Secret
+
+|Inhalt
+|gewöhnliche Einstellungen, zB eine URL
+|vertrauliche Werte, zB Passwörter und Tokens
+
+|In den Container kommen sie
+2+|als Umgebungsvariablen oder als Dateien in einem Volume
+
+|Ins Repository?
+|ja
+|*nein*, nicht im Klartext und nicht in Base64
+|===
+
+[source,yaml]
+.Ausschnitt aus dem Container des Deployments
+----
+env:
+  - name: QUARKUS_DATASOURCE_JDBC_URL
+    valueFrom:
+      configMapKeyRef:          # <1>
+        name: vehicle-config
+        key: jdbc-url
+  - name: QUARKUS_DATASOURCE_PASSWORD
+    valueFrom:
+      secretKeyRef:             # <2>
+        name: vehicle-db
+        key: POSTGRES_PASSWORD
+----
+<1> Wert aus einer ConfigMap; im Demoprojekt steht die URL einfacher direkt als `value`
+im Deployment
+<2> Wert aus einem Secret, das mit `kubectl create secret` angelegt wurde
+
+WARNING: Die Werte in einem Secret sind *Base64-codiert, nicht verschlüsselt*. Jeder kann
+sie zurückrechnen. Schutz entsteht erst dadurch, dass nur Berechtigte das Secret lesen
+dürfen und der Cluster es verschlüsselt speichert.
+
+Ändert sich ein Wert, der als Umgebungsvariable gesetzt ist, merkt das ein laufender Pod
+nicht. Er muss neu gestartet werden: `kubectl rollout restart deployment/vehicle`.
+
+=== Speicher: Volume, PVC und PV
+
+Das Dateisystem eines Containers ist vergänglich. Für Daten, die bleiben sollen, trennt
+Kubernetes *Bedarf* und *Angebot*:
+
+Pod -> PersistentVolumeClaim (PVC) -> PersistentVolume (PV) -> Festplatte, Netzlaufwerk
+
+[cols="1,3",options="header"]
+|===
+|Begriff |Bedeutung
+
+|*Volume*
+|Speicher, der in den Container eines Pods eingehängt wird. Es gibt viele Arten. Ein
+`emptyDir` zB lebt nur so lange wie der Pod, ein PVC überlebt ihn.
+
+|*PersistentVolumeClaim* (PVC)
+|die *Anforderung*: „Ich brauche 1 GiB.“ Sie gehört zur Anwendung.
+
+|*PersistentVolume* (PV)
+|der *tatsächliche Speicher* im Cluster, der die Anforderung erfüllt
+
+|*StorageClass*
+|die Art des Speichers. Über sie wird das passende PV meist automatisch angelegt.
+|===
+
+[source,yaml]
+.postgres-pvc.yaml
+----
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-data
+spec:
+  accessModes:
+    - ReadWriteOnce     # <1>
+  resources:
+    requests:
+      storage: 1Gi      # <2>
+----
+<1> Nur *ein Node* darf das Volume zum Schreiben einhängen. `ReadWriteMany` erlaubt
+mehrere.
+<2> so viel Speicher wird angefordert
+
+Im Pod wird der PVC unter `volumes` genannt und mit `volumeMounts` an einer Stelle im
+Container eingehängt. Wird der Pod ersetzt, bekommt der neue dieselben Daten. Wird der
+*PVC* gelöscht, sind die Daten je nach StorageClass ebenfalls weg.
+
+[#nicht-teststoff]
+=== Zum Vertiefen (nicht Teststoff)
+
+.Das Innere eines Clusters: API-Server, etcd, Scheduler, kubelet (nicht Teststoff)
+[%collapsible]
+====
+[plantuml,k8s-cluster,svg]
+----
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+rectangle "kubectl" as U #FAF0D9
+rectangle "Cluster" as C #F7F8FA {
+  rectangle "**Control Plane**" as CP #E3ECF8 {
+    rectangle "API-Server" as API #FFFFFF
+    rectangle "etcd" as E #FFFFFF
+    rectangle "Scheduler" as S #FFFFFF
+    rectangle "Controller Manager" as CM #FFFFFF
+  }
+  rectangle "**Worker Node 1**" as N1 #E4F0E4 {
+    rectangle "kubelet" as K1 #FFFFFF
+    rectangle "Pods" as P1 #FFFFFF
+  }
+  rectangle "**Worker Node 2**" as N2 #E4F0E4 {
+    rectangle "kubelet" as K2 #FFFFFF
+    rectangle "Pods" as P2 #FFFFFF
+  }
+}
+U -right-> API
+API -up- E
+API -- S
+API -- CM
+API --- K1
+API --- K2
+K1 --> P1
+K2 --> P2
+@enduml
+----
+
+[cols="1,1,3",options="header"]
+|===
+|Bestandteil |Wo |Aufgabe
+
+|*API-Server*
+|Control Plane
+|Der einzige Eingang. `kubectl` und alle anderen Teile sprechen nur mit ihm.
+
+|*etcd*
+|Control Plane
+|Die Datenbank des Clusters. Hier sind alle Objekte und ihr Zustand gespeichert.
+
+|*Scheduler*
+|Control Plane
+|Entscheidet, auf welchem Node ein neuer Pod läuft.
+
+|*Controller Manager*
+|Control Plane
+|Enthält die Regelkreise, die Soll und Ist vergleichen und ausgleichen.
+
+|*kubelet*
+|jeder Node
+|Sorgt dafür, dass die Container der zugeteilten Pods laufen, und prüft ihren Zustand.
+
+|*Container Runtime*
+|jeder Node
+|Holt Images und startet Container, zB `containerd`.
+
+|*kube-proxy*
+|jeder Node
+|Leitet Anfragen an einen Service zu einem passenden Pod.
+|===
+====
+
+.Init Container und Sidecar Container (nicht Teststoff)
+[%collapsible]
+====
+Zwei Sonderrollen eines Containers im Pod:
+
+Init Container:: läuft *vor* dem Hauptcontainer und muss erfolgreich enden, zB um auf die
+Datenbank zu warten
+Sidecar Container:: läuft *neben* dem Hauptcontainer und unterstützt ihn, zB indem er die
+Logs weiterleitet
+====
+
+.StatefulSet, DaemonSet, Job und CronJob (nicht Teststoff)
+[%collapsible]
+====
+Nicht jede Anwendung passt zu einem Deployment:
+
+[cols="1,3",options="header"]
+|===
+|Objekt |Wofür
+
+|*Deployment*
+|Anwendungen ohne eigenen Zustand; alle Pods sind austauschbar
+
+|*StatefulSet*
+|Anwendungen mit Zustand, zB Datenbanken mit mehreren Instanzen; jeder Pod behält seinen
+Namen (`db-0`, `db-1`) und seinen eigenen Speicher
+
+|*DaemonSet*
+|genau ein Pod auf jedem (passenden) Node, zB um Logs zu sammeln
+
+|*Job*, *CronJob*
+|eine Aufgabe, die einmal oder nach Zeitplan läuft und dann endet, zB ein Backup
+|===
+====
+
+.Namespace (nicht Teststoff)
+[%collapsible]
+====
+Ein *Namespace* unterteilt einen Cluster in getrennte Bereiche, zB für Teams oder
+Umgebungen. In der LeoCloud hat jede Person ihren eigenen.
+
+* Namen müssen nur innerhalb eines Namespace eindeutig sein. Zwei Personen können beide
+  einen Service `postgres` haben.
+* Rechte und Obergrenzen für CPU und Speicher lassen sich pro Namespace vergeben.
+* Einen Service in einem anderen Namespace erreicht man mit `<service>.<namespace>`.
+* Nodes und PersistentVolumes gehören zu keinem Namespace, sondern zum ganzen Cluster.
+====
+
+.Probes und Ressourcen (nicht Teststoff)
+[%collapsible]
+====
+Ob der Prozess läuft, sagt noch nicht, ob die Anwendung arbeitet. Das kubelet prüft es mit
+*Probes*:
+
+[cols="1,2,2",options="header"]
+|===
+|Probe |Frage |Wenn sie fehlschlägt
+
+|*Readiness*
+|Kann der Container Anfragen annehmen?
+|Der Pod bekommt vom Service keine Anfragen mehr. *Kein* Neustart.
+
+|*Liveness*
+|Arbeitet der Container noch, oder hängt er?
+|Der Container wird neu gestartet.
+
+|*Startup*
+|Ist die Anwendung fertig gestartet?
+|Der Container wird neu gestartet. Bis zum ersten Erfolg ruhen die beiden anderen Probes.
+|===
+
+[source,yaml]
+.Ausschnitt aus dem Container des Deployments
+----
+readinessProbe:
+  httpGet:
+    path: /vehicle
+    port: 8080
+  periodSeconds: 5
+resources:
+  requests:            # <1>
+    cpu: 100m          # <2>
+    memory: 256Mi
+  limits:              # <3>
+    cpu: "1"
+    memory: 512Mi
+----
+<1> so viel wird reserviert; danach wählt der Scheduler den Node
+<2> 100 Millicores, also ein Zehntel eines CPU-Kerns
+<3> die Obergrenze: Bei der CPU wird gebremst, beim Speicher wird der Container beendet
+(`OOMKilled`)
+====
+
+.Wann holt Kubernetes ein neues Image? (nicht Teststoff)
+[%collapsible]
+====
+Das steuert `imagePullPolicy`:
+
+[cols="1,3",options="header"]
+|===
+|Wert |Verhalten
+
+|`Always`
+|Bei jedem Start eines Containers wird die Registry gefragt. Geladen wird nur, was sich
+geändert hat. Das ist der Standard, wenn der Tag `latest` ist oder fehlt.
+
+|`IfNotPresent`
+|Geladen wird nur, wenn der Node das Image noch nicht hat. Das ist der Standard bei jedem
+anderen Tag.
+
+|`Never`
+|Es wird nie geladen.
+|===
+
+Ein neues Image in der Registry allein bewirkt *nichts*, auch nicht mit `latest`. Es muss
+erst ein neuer Pod starten. Der saubere Weg: jedes Image bekommt einen neuen Tag, und der
+Tag im Deployment wird geändert. Das löst das Rolling Update aus.
+====
+
+.Von Docker Compose zu Kubernetes (nicht Teststoff)
+[%collapsible]
+====
+[cols="2,2",options="header"]
+|===
+|Docker Compose |Kubernetes
+
+|`compose.yaml`
+|Manifeste
+
+|Eintrag unter `services`
+|Deployment *und* Service
+
+|Name des Dienstes als Adresse
+|Name des Service
+
+|`ports`
+|Service vom Typ `NodePort` oder Ingress
+
+|`environment`, `.env`
+|ConfigMap und Secret
+
+|benanntes Volume
+|PersistentVolumeClaim
+
+|`healthcheck`
+|Probes
+
+|`docker compose up -d`
+|`kubectl apply -f <Datei oder Verzeichnis>`
+|===
+====
+
+.Befehle und Fehlersuche (nicht Teststoff)
+[%collapsible]
+====
+[source,bash]
+----
+kubectl config current-context          # Mit welchem Cluster spreche ich?
+kubectl apply -f vehicle.yaml           # Sollzustand anwenden
+kubectl get pods                        # Was läuft?
+kubectl get deployment,service,ingress,pvc
+kubectl describe pod <name>             # Warum läuft es nicht? (Events am Ende)
+kubectl logs <name>                     # Was sagt das Programm?
+kubectl exec -it <name> -- bash         # Shell im Container
+kubectl rollout status deployment/vehicle
+kubectl delete -f vehicle.yaml          # alles aus der Datei löschen
+----
+
+Bei Fehlern immer in dieser Reihenfolge fragen: `get`, `describe`, `logs`.
+
+[cols="1,2",options="header"]
+|===
+|Was man sieht |Ursache
+
+|`ImagePullBackOff`
+|Das Image ist nicht ladbar: falscher Name oder Tag, oder die Registry verlangt eine
+Anmeldung.
+
+|`CrashLoopBackOff`
+|Das Programm startet und endet immer wieder, zB weil eine Einstellung fehlt. Weiter mit
+`logs`.
+
+|`Pending`
+|Der Pod hat noch keinen Node, zB weil CPU oder Speicher nicht reichen oder der PVC nicht
+erfüllt ist. Weiter mit `describe`.
+
+|`Running`, aber `0/1`
+|Die Readiness Probe schlägt fehl.
+
+|Pods laufen, der Service antwortet nicht
+|Der `selector` passt nicht zum Label, oder der `targetPort` ist falsch. Weiter mit
+`kubectl describe service`, Zeile `Endpoints`.
+|===
+====
+
+=== Wo es steht
+
+[cols="2,3",options="header"]
+|===
+|Stoff |Wo
+
+|Orchestrierung, Cluster, Node, Pod
+|{cur}/minikube-basics/index.html[Container orchestration, first look^]
+
+|Deployment, Skalieren
+|{cur}/minikube-deploy/index.html[Running an application on the orchestrator^]
+
+|Service, Ports, Zugriff von außen
+|{cur}/minikube-services/index.html[Reaching an application from outside^]
+
+|Speicher
+|link:index.html#_2026_10_05[Lecture Notes 2026-10-05] +
+https://quarkus-seminar.github.io/2024-lab-minikube-pvc/[Lab: minikube mit PVC und Datenbank^]
+
+|Das ganze Beispiel mit Ingress, Secret und PVC
+|https://github.com/2627-5ahitm/ai-cloud-demo/tree/main/apps/vehicle[Demoprojekt: vehicle.yaml und postgres.yaml^]
+
+|Zum Nachschlagen
+|https://kubernetes.io/docs/concepts/[Kubernetes-Dokumentation: Concepts^]
+
+|Zum Üben
+|https://htl-leonding-college.github.io/fragenkatalog/#_kubernetes[Fragenkatalog: Kubernetes^] +
+{cur}/minikube-basics/questions.html[Fragen zu Cluster und Pod^] +
+{cur}/minikube-deploy/questions.html[Fragen zum Deployment^] +
+{cur}/minikube-services/questions.html[Fragen zum Service^]
 |===
