@@ -7,7 +7,7 @@
 <meta name="generator" content="Asciidoctor 2.0.20">
 <meta name="author" content="Thomas Stütz">
 <link rel="icon" type="image/png" href="themes/favicon.png">
-<title>Testvorbereitung: UML, Pflichtenheft, KI-Agenten</title>
+<title>Testvorbereitung: UML, Pflichtenheft, KI-Agenten, Docker, Kubernetes</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
@@ -436,6 +436,120 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
+pre.rouge table td { padding: 5px; }
+pre.rouge table pre { margin: 0; }
+pre.rouge, pre.rouge .w {
+  color: #24292f;
+  background-color: #f6f8fa;
+}
+pre.rouge .k, pre.rouge .kd, pre.rouge .kn, pre.rouge .kp, pre.rouge .kr, pre.rouge .kt, pre.rouge .kv {
+  color: #cf222e;
+}
+pre.rouge .gr {
+  color: #f6f8fa;
+}
+pre.rouge .gd {
+  color: #82071e;
+  background-color: #ffebe9;
+}
+pre.rouge .nb {
+  color: #953800;
+}
+pre.rouge .nc {
+  color: #953800;
+}
+pre.rouge .no {
+  color: #953800;
+}
+pre.rouge .nn {
+  color: #953800;
+}
+pre.rouge .sr {
+  color: #116329;
+}
+pre.rouge .na {
+  color: #116329;
+}
+pre.rouge .nt {
+  color: #116329;
+}
+pre.rouge .gi {
+  color: #116329;
+  background-color: #dafbe1;
+}
+pre.rouge .kc {
+  color: #0550ae;
+}
+pre.rouge .l, pre.rouge .ld, pre.rouge .m, pre.rouge .mb, pre.rouge .mf, pre.rouge .mh, pre.rouge .mi, pre.rouge .il, pre.rouge .mo, pre.rouge .mx {
+  color: #0550ae;
+}
+pre.rouge .sb {
+  color: #0550ae;
+}
+pre.rouge .bp {
+  color: #0550ae;
+}
+pre.rouge .ne {
+  color: #0550ae;
+}
+pre.rouge .nl {
+  color: #0550ae;
+}
+pre.rouge .py {
+  color: #0550ae;
+}
+pre.rouge .nv, pre.rouge .vc, pre.rouge .vg, pre.rouge .vi, pre.rouge .vm {
+  color: #0550ae;
+}
+pre.rouge .o, pre.rouge .ow {
+  color: #0550ae;
+}
+pre.rouge .gh {
+  color: #0550ae;
+  font-weight: bold;
+}
+pre.rouge .gu {
+  color: #0550ae;
+  font-weight: bold;
+}
+pre.rouge .s, pre.rouge .sa, pre.rouge .sc, pre.rouge .dl, pre.rouge .sd, pre.rouge .s2, pre.rouge .se, pre.rouge .sh, pre.rouge .sx, pre.rouge .s1, pre.rouge .ss {
+  color: #0a3069;
+}
+pre.rouge .nd {
+  color: #8250df;
+}
+pre.rouge .nf, pre.rouge .fm {
+  color: #8250df;
+}
+pre.rouge .err {
+  color: #f6f8fa;
+  background-color: #82071e;
+}
+pre.rouge .c, pre.rouge .ch, pre.rouge .cd, pre.rouge .cm, pre.rouge .cp, pre.rouge .cpf, pre.rouge .c1, pre.rouge .cs {
+  color: #6e7781;
+}
+pre.rouge .gl {
+  color: #6e7781;
+}
+pre.rouge .gt {
+  color: #6e7781;
+}
+pre.rouge .ni {
+  color: #24292f;
+}
+pre.rouge .si {
+  color: #24292f;
+}
+pre.rouge .ge {
+  color: #24292f;
+  font-style: italic;
+}
+pre.rouge .gs {
+  color: #24292f;
+  font-weight: bold;
+}
+</style>
+<style>
     pre.rouge .hll {
         background-color: #ffc;
         display: block;
@@ -447,18 +561,48 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </head>
 <body class="article toc2 toc-left">
 <div id="header">
-<h1>Testvorbereitung: UML, Pflichtenheft, KI-Agenten</h1>
+<h1>Testvorbereitung: UML, Pflichtenheft, KI-Agenten, Docker, Kubernetes</h1>
 <div class="details">
 <span id="author" class="author">Thomas Stütz</span><br>
-<span id="revnumber">version 1.0.0,</span>
-<span id="revdate">2026-12-18</span>
+<span id="revnumber">version 1.1.0,</span>
+<span id="revdate">2026-12-19</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Inhalt</div>
 <ul class="sectlevel1">
 <li><a href="#_uml_klassen_und_objektdiagramm">1. UML: Klassen- und Objektdiagramm</a></li>
 <li><a href="#_pflichtenheft">2. Pflichtenheft</a></li>
-<li><a href="#_arbeiten_mit_ki_agenten">3. Arbeiten mit KI-Agenten</a></li>
+<li><a href="#_arbeiten_mit_ki_agenten">3. Arbeiten mit KI-Agenten</a>
+<ul class="sectlevel2">
+<li><a href="#_frage_tmux">3.1. Frage: tmux</a></li>
+</ul>
+</li>
+<li><a href="#_docker">4. Docker</a>
+<ul class="sectlevel2">
+<li><a href="#_die_begriffe">4.1. Die Begriffe</a></li>
+<li><a href="#_container_und_virtuelle_maschine">4.2. Container und virtuelle Maschine</a></li>
+<li><a href="#_daten_volume_und_bind_mount">4.3. Daten: Volume und Bind Mount</a></li>
+<li><a href="#docker-nicht-teststoff">4.4. Zum Vertiefen (nicht Teststoff)</a></li>
+<li><a href="#_wo_es_steht">4.5. Wo es steht</a></li>
+</ul>
+</li>
+<li><a href="#_kubernetes">5. Kubernetes</a>
+<ul class="sectlevel2">
+<li><a href="#_wozu_ein_orchestrator">5.1. Wozu ein Orchestrator</a></li>
+<li><a href="#_das_grundprinzip_sollzustand_und_istzustand">5.2. Das Grundprinzip: Sollzustand und Istzustand</a></li>
+<li><a href="#_cluster_und_node">5.3. Cluster und Node</a></li>
+<li><a href="#_die_objekte_im_überblick">5.4. Die Objekte im Überblick</a></li>
+<li><a href="#_das_manifest">5.5. Das Manifest</a></li>
+<li><a href="#_pod">5.6. Pod</a></li>
+<li><a href="#_deployment">5.7. Deployment</a></li>
+<li><a href="#_service">5.8. Service</a></li>
+<li><a href="#_ingress">5.9. Ingress</a></li>
+<li><a href="#_configmap_und_secret">5.10. ConfigMap und Secret</a></li>
+<li><a href="#_speicher_volume_pvc_und_pv">5.11. Speicher: Volume, PVC und PV</a></li>
+<li><a href="#nicht-teststoff">5.12. Zum Vertiefen (nicht Teststoff)</a></li>
+<li><a href="#_wo_es_steht_2">5.13. Wo es steht</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </div>
@@ -471,7 +615,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <span class="icon"><a class="image" href="index.html"><i class="fa fa-home"></i></a></span></p>
 </div>
 <div class="paragraph">
-<p>Diese Seite ist ein Verzeichnis: Sie sagt, wo der Stoff steht.</p>
+<p>Für UML, Pflichtenheft und KI-Agenten ist diese Seite ein Verzeichnis: Sie sagt, wo der
+Stoff steht. Docker und Kubernetes sind zusätzlich hier erklärt.</p>
 </div>
 <div class="ulist">
 <ul>
@@ -702,13 +847,1375 @@ Aufgabenstellung (Ergebnis) und Zielen</p></td>
 </tr>
 </tbody>
 </table>
+<div class="sect2">
+<h3 id="_frage_tmux"><a class="anchor" href="#_frage_tmux"></a>3.1. Frage: tmux</h3>
+<div class="paragraph">
+<p>Was ist tmux, und warum verwendet man es?</p>
+</div>
+<details>
+<summary class="title">Antwort</summary>
+<div class="content">
+<div class="paragraph">
+<p><strong>Was es ist:</strong> tmux ist ein <em>Terminal-Multiplexer</em>. In einem einzigen Terminal laufen damit
+mehrere Sitzungen (<em>sessions</em>) mit Fenstern (<em>windows</em>) und geteilten Bereichen (<em>panes</em>).
+Die Sitzung gehört nicht zum Terminalfenster, sondern läuft im Hintergrund auf dem Rechner,
+auf dem tmux gestartet wurde.</p>
+</div>
+<div class="paragraph">
+<p><strong>Warum man es verwendet:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Die Sitzung <strong>läuft weiter</strong>, wenn man das Terminal schließt oder die SSH-Verbindung
+abreißt. Ein KI-Agent arbeitet auf einem entfernten Rechner also weiter, auch wenn der
+Laptop zugeklappt ist.</p>
+</li>
+<li>
+<p>Man kann sich <strong>jederzeit wieder verbinden</strong>, auch von einem anderen Gerät aus.</p>
+</li>
+<li>
+<p><strong>Mehrere Agenten</strong> laufen nebeneinander, jeder in einer eigenen benannten Sitzung.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Einen Neustart des Rechners überlebt eine Sitzung nicht.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="bash">tmux new <span class="nt">-s</span> devbox       <span class="c"># neue Sitzung mit dem Namen devbox</span>
+                         <span class="c"># Ctrl-b, dann d: Sitzung verlassen, sie läuft weiter</span>
+tmux <span class="nb">ls</span>                  <span class="c"># Sitzungen auflisten</span>
+tmux attach <span class="nt">-t</span> devbox    <span class="c"># wieder verbinden</span></code></pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_docker"><a class="anchor" href="#_docker"></a>4. Docker</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Dieses Kapitel fasst die Grundlagen zusammen, auf denen Kubernetes aufbaut.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Teststoff sind die Begriffe, der Vergleich von Container und virtueller Maschine sowie
+Volume und Bind Mount. Der Abschnitt <a href="#docker-nicht-teststoff">Zum Vertiefen</a> ist <strong>nicht
+Teststoff</strong> und deshalb eingeklappt.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_die_begriffe"><a class="anchor" href="#_die_begriffe"></a>4.1. Die Begriffe</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Begriff</th>
+<th class="tableblock halign-left valign-top">Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Image</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein unveränderliches Paket aus einer Anwendung und allem, was sie zum Laufen braucht.
+Es ist die Vorlage, aus der Container gestartet werden.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Container</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Eine laufende Instanz eines Images: ein Prozess des Hosts, der von den anderen
+abgeschottet ist und seine Umgebung mitbringt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Dockerfile</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Textdatei, die beschreibt, wie ein Image gebaut wird. Sie liegt im Repository.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Layer</strong> (Schicht)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Image besteht aus Schichten. Docker baut beim nächsten Mal nur ab der ersten
+Schicht neu, deren Eingaben sich geändert haben.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Registry</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Ort, an dem Images abgelegt und geholt werden, zB Docker Hub oder <code>ghcr.io</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Tag</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Versionsangabe eines Images, zB <code>postgres:16.4-alpine</code>. Ohne Angabe gilt <code>latest</code>.
+Das ist keine feste Version, sondern ein Name, der immer wieder auf ein anderes Image
+zeigen kann.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Image und Container verhalten sich wie Klasse und Objekt: Aus einem Image entstehen
+beliebig viele Container. Was ein Container in sich selbst ändert, ist mit ihm weg, wenn
+er gelöscht wird.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_container_und_virtuelle_maschine"><a class="anchor" href="#_container_und_virtuelle_maschine"></a>4.2. Container und virtuelle Maschine</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"></th>
+<th class="tableblock halign-left valign-top">Virtuelle Maschine</th>
+<th class="tableblock halign-left valign-top">Container</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Betriebssystemkern</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">eigener</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">der des Hosts</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Start</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">dauert merklich, ein ganzes Betriebssystem fährt hoch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">meist unter einer Sekunde, nur ein Prozess startet</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Platz und Speicher</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ein vollständiges Gastsystem</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">die Anwendung und ihre Bibliotheken</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Abschottung</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">stärker</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">schwächer, weil der Kern geteilt wird</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_daten_volume_und_bind_mount"><a class="anchor" href="#_daten_volume_und_bind_mount"></a>4.3. Daten: Volume und Bind Mount</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"></th>
+<th class="tableblock halign-left valign-top">Volume</th>
+<th class="tableblock halign-left valign-top">Bind Mount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Was</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ein Speicherbereich, den Docker selbst verwaltet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ein Verzeichnis des Hosts, das in den Container eingehängt wird</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wofür</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Daten, die den Container überleben, zB die einer Datenbank</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dateien, die man am Host bearbeitet, zB Quelltext beim Entwickeln</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beispiel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-v pgdata:/var/lib/postgresql/data</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-v ./src:/app/src</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nachteil</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">am Host nicht direkt sichtbar</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">hängt vom Pfad und von den Rechten am Host ab; der Container kann Dateien des Hosts
+verändern</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="docker-nicht-teststoff"><a class="anchor" href="#docker-nicht-teststoff"></a>4.4. Zum Vertiefen (nicht Teststoff)</h3>
+<details>
+<summary class="title">Vom Dockerfile zum Container, Befehle (nicht Teststoff)</summary>
+<div class="content">
+<div class="paragraph">
+<p>Gekürzt aus dem
+<a href="https://github.com/2627-5ahitm/ai-cloud-demo/blob/main/apps/vehicle/Dockerfile" target="_blank" rel="noopener">Dockerfile
+des Demoprojekts</a>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="dockerfile"><span class="k">FROM</span><span class="s"> eclipse-temurin:21-jre            </span><i class="conum" data-value="1"></i><b>(1)</b>
+<span class="k">WORKDIR</span><span class="s"> /deployments                   </span><i class="conum" data-value="2"></i><b>(2)</b>
+<span class="k">COPY</span><span class="s"> quarkus-app/lib/ lib/             </span><i class="conum" data-value="3"></i><b>(3)</b>
+<span class="k">COPY</span><span class="s"> quarkus-app/ ./                   </span><i class="conum" data-value="4"></i><b>(4)</b>
+<span class="k">USER</span><span class="s"> 1001                              </span><i class="conum" data-value="5"></i><b>(5)</b>
+<span class="k">EXPOSE</span><span class="s"> 8080                            </span><i class="conum" data-value="6"></i><b>(6)</b>
+<span class="k">ENTRYPOINT</span><span class="s"> ["java", "-jar", "quarkus-run.jar"]  </span><i class="conum" data-value="7"></i><b>(7)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>das Basis-Image, mit Version</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>das Arbeitsverzeichnis für alles Weitere</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>zuerst die Bibliotheken: Sie ändern sich selten, die Schicht wird wiederverwendet</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="4"></i><b>4</b></td>
+<td>danach die Anwendung: Sie ändert sich bei jedem Build</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="5"></i><b>5</b></td>
+<td>nicht als root laufen</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="6"></i><b>6</b></td>
+<td>dokumentiert den Port, öffnet ihn aber <strong>nicht</strong></td>
+</tr>
+<tr>
+<td><i class="conum" data-value="7"></i><b>7</b></td>
+<td>der Befehl, der beim Start des Containers läuft</td>
+</tr>
+</table>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="bash">docker build <span class="nt">-t</span> vehicle:1.0.0 <span class="nb">.</span>                       <span class="c"># Image bauen</span>
+docker run <span class="nt">-d</span> <span class="nt">--name</span> vehicle <span class="nt">-p</span> 8080:8080 vehicle:1.0.0   <span class="c"># Container starten</span>
+docker ps <span class="nt">-a</span>                                          <span class="c"># Container auflisten, auch gestoppte</span>
+docker logs vehicle                                   <span class="c"># Ausgabe des Programms</span>
+docker <span class="nb">exec</span> <span class="nt">-it</span> vehicle bash                          <span class="c"># Shell im laufenden Container</span>
+docker stop vehicle <span class="o">&amp;&amp;</span> docker <span class="nb">rm </span>vehicle              <span class="c"># anhalten und löschen</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Bei <code>-p 8081:8080</code> steht links der Port des Hosts und rechts der Port im Container.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title">Docker Compose (nicht Teststoff)</summary>
+<div class="content">
+<div class="paragraph">
+<p>Compose beschreibt eine Anwendung aus <strong>mehreren Containern</strong> in einer Datei
+(<code>compose.yaml</code>) und startet sie mit einem Befehl, auf <strong>einem</strong> Rechner.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Die Container erreichen einander über den <strong>Namen des Dienstes</strong>, zB <code>postgres:5432</code>,
+nicht über <code>localhost</code>.</p>
+</li>
+<li>
+<p><code>docker compose up -d</code> startet alles im Hintergrund.</p>
+</li>
+<li>
+<p><code>docker compose stop</code> hält die Container an. <code>docker compose down</code> löscht Container und
+Netzwerk, die Volumes bleiben. Erst <code>down -v</code> löscht auch die Volumes und damit die Daten.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_wo_es_steht"><a class="anchor" href="#_wo_es_steht"></a>4.5. Wo es steht</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Stoff</th>
+<th class="tableblock halign-left valign-top">Wo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image, Container, Registry, Netzwerk</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-basics/index.html#_image_container_registry" target="_blank" rel="noopener">Image, container, registry</a><br>
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-basics/index.html#_not_a_virtual_machine" target="_blank" rel="noopener">Not a virtual machine</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dockerfile, Schichten, mehrstufiger Build (nicht Teststoff)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-images/index.html#_the_description_is_the_source" target="_blank" rel="noopener">The description is the source</a><br>
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-images/index.html#_layers_and_the_cache" target="_blank" rel="noopener">Layers and the cache</a><br>
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-images/index.html#_multi_stage_builds" target="_blank" rel="noopener">Multi-stage builds</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Volume und Bind Mount</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-volumes-config/index.html#_volumes_and_bind_mounts" target="_blank" rel="noopener">Volumes and bind mounts</a><br>
+<a href="index.html#_2026_10_05">Lecture Notes 2026-10-05</a>, Arten von Speicher</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Docker Compose (nicht Teststoff)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/compose-basics/index.html" target="_blank" rel="noopener">From typed commands to a file</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zum Üben</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://htl-leonding-college.github.io/fragenkatalog/#_docker_und_docker_compose" target="_blank" rel="noopener">Fragenkatalog: Docker und Docker Compose</a><br>
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-basics/questions.html" target="_blank" rel="noopener">Fragen zu Docker</a><br>
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/docker-images/questions.html" target="_blank" rel="noopener">Fragen zu Images</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_kubernetes"><a class="anchor" href="#_kubernetes"></a>5. Kubernetes</h2>
+<div class="sectionbody">
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Teststoff ist der <strong>Kern</strong>: Sollzustand und Istzustand, Pod, Deployment, Service, Ingress,
+ConfigMap und Secret, PersistentVolumeClaim. Der Abschnitt
+<a href="#nicht-teststoff">Zum Vertiefen</a> ist <strong>nicht Teststoff</strong> und deshalb eingeklappt.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_wozu_ein_orchestrator"><a class="anchor" href="#_wozu_ein_orchestrator"></a>5.1. Wozu ein Orchestrator</h3>
+<div class="paragraph">
+<p>Docker Compose startet eine Anwendung auf <strong>einem</strong> Rechner. Drei Fragen bleiben offen:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Der Rechner fällt aus. Wer startet die Anwendung woanders?</p>
+</li>
+<li>
+<p>Die Last steigt. Wer startet weitere Container und verteilt die Anfragen?</p>
+</li>
+<li>
+<p>Ein Container stürzt ab. Wer bemerkt das und ersetzt ihn?</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Orchestrierung</strong> ist der automatische Betrieb von Containern nach einem beschriebenen
+Zielzustand: starten, verteilen, skalieren und ersetzen, meist auf mehreren Rechnern.
+<strong>Kubernetes</strong> (kurz <em>k8s</em>) ist der bekannteste Orchestrator.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_das_grundprinzip_sollzustand_und_istzustand"><a class="anchor" href="#_das_grundprinzip_sollzustand_und_istzustand"></a>5.2. Das Grundprinzip: Sollzustand und Istzustand</h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/k8s-regelkreis.svg" alt="k8s regelkreis" width="672" height="86">
+</div>
+</div>
+<div class="paragraph">
+<p>Man sagt Kubernetes nicht, was es tun soll, sondern <strong>was gelten soll</strong>. Kubernetes
+vergleicht den Sollzustand laufend mit dem Istzustand und gleicht Unterschiede aus. Daraus
+folgt die <strong>Selbstheilung</strong>: Wer einen Pod löscht, bekommt einen neuen, solange das
+Deployment einen verlangt.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"></th>
+<th class="tableblock halign-left valign-top">Imperativ</th>
+<th class="tableblock halign-left valign-top">Deklarativ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Man gibt vor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">die Schritte</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">den Zustand, der herrschen soll</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beispiel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kubectl create deployment &#8230;&#8203;</code><br>
+<code>kubectl scale &#8230;&#8203;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kubectl apply -f vehicle.yaml</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Folge</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Wissen steckt in der Befehlshistorie.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Datei liegt im Repository, ist nachvollziehbar und beliebig oft anwendbar.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_cluster_und_node"><a class="anchor" href="#_cluster_und_node"></a>5.3. Cluster und Node</h3>
+<div class="paragraph">
+<p>Ein <strong>Cluster</strong> besteht aus mehreren Rechnern, die gemeinsam verwaltet werden und nach
+außen wie ein einziges System wirken. Jeder Rechner darin ist ein <strong>Node</strong> (Knoten). Die
+<strong>Control Plane</strong> entscheidet, auf den <strong>Worker Nodes</strong> laufen die Anwendungen. <code>kubectl</code> ist das
+Befehlszeilenwerkzeug, mit dem man dem Cluster den Sollzustand mitteilt.</p>
+</div>
+<div class="paragraph">
+<p><code>minikube</code> startet einen kleinen Cluster am eigenen Rechner, in dem <strong>ein</strong> Node beide
+Rollen übernimmt. Man kann damit alles ausprobieren, aber keinen Ausfall überstehen. Die
+<strong>LeoCloud</strong> ist ein echter Cluster.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_die_objekte_im_überblick"><a class="anchor" href="#_die_objekte_im_überblick"></a>5.4. Die Objekte im Überblick</h3>
+<div class="paragraph">
+<p>Das Beispiel ist die Vehicle-Anwendung aus dem
+<a href="https://github.com/2627-5ahitm/ai-cloud-demo/tree/main/apps/vehicle" target="_blank" rel="noopener">Demoprojekt</a>: ein
+Quarkus-Backend mit einer PostgreSQL-Datenbank.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/k8s-objekte.svg" alt="k8s objekte" width="1355" height="292">
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Objekt</th>
+<th class="tableblock halign-left valign-top">Welche Frage es beantwortet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Pod</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Was läuft?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Deployment</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wie viele gleiche Pods sollen laufen, und in welcher Version?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Service</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unter welchem festen Namen sind die Pods im Cluster erreichbar?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Ingress</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wie kommt eine HTTP-Anfrage von außen zum richtigen Service?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>ConfigMap</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Welche Einstellungen bekommt die Anwendung?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Secret</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Welche vertraulichen Einstellungen bekommt sie?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>PersistentVolumeClaim</strong> (PVC)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Welchen dauerhaften Speicher braucht sie?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>PersistentVolume</strong> (PV)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wo liegt dieser Speicher wirklich?</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_das_manifest"><a class="anchor" href="#_das_manifest"></a>5.5. Das Manifest</h3>
+<div class="paragraph">
+<p>Ein <strong>Manifest</strong> ist eine YAML-Datei, die ein oder mehrere Objekte beschreibt. Mehrere
+Objekte in einer Datei trennt <code>---</code>. Vier Angaben kommen fast immer vor:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Angabe</th>
+<th class="tableblock halign-left valign-top">Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>apiVersion</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">die Version der Schnittstelle, zB <code>v1</code> oder <code>apps/v1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kind</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">die Art des Objekts, zB <code>Deployment</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>metadata</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name und <strong>Labels</strong> (frei gewählte Etiketten wie <code>app: vehicle</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>spec</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">der Sollzustand (bei ConfigMap und Secret heißt der Teil <code>data</code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_pod"><a class="anchor" href="#_pod"></a>5.6. Pod</h3>
+<div class="paragraph">
+<p>Die kleinste Einheit, die Kubernetes startet und ersetzt: <strong>ein Container oder mehrere eng
+zusammengehörige</strong>, die sich eine Netzwerkadresse teilen.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Pods sind <strong>vergänglich</strong> (<em>ephemeral</em>). Ein Pod wird nicht repariert, sondern durch einen
+neuen ersetzt, mit neuem Namen und neuer IP-Adresse. Was nur in seinem Dateisystem lag,
+ist verloren.</p>
+</li>
+<li>
+<p>Die Container eines Pods erreichen einander über <code>localhost</code> und können sich Volumes
+teilen.</p>
+</li>
+<li>
+<p>Man legt Pods selten selbst an. Das übernimmt ein Deployment.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_deployment"><a class="anchor" href="#_deployment"></a>5.7. Deployment</h3>
+<div class="paragraph">
+<p>Das <strong>Deployment</strong> beschreibt, welche Pods in welcher Anzahl laufen sollen. Dafür legt es
+ein <strong>ReplicaSet</strong> an, das die Anzahl hält:</p>
+</div>
+<div class="paragraph">
+<p>Deployment &#8594; ReplicaSet &#8594; Pods &#8594; Container</p>
+</div>
+<div class="listingblock">
+<div class="title">vehicle-deployment.yaml (gekürzt)</div>
+<div class="content">
+<pre class="rouge highlight"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">apps/v1</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">Deployment</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">vehicle</span>
+<span class="na">spec</span><span class="pi">:</span>
+  <span class="na">replicas</span><span class="pi">:</span> <span class="s">2</span>                  <i class="conum" data-value="1"></i><b>(1)</b>
+  <span class="na">selector</span><span class="pi">:</span>
+    <span class="na">matchLabels</span><span class="pi">:</span>
+      <span class="na">app</span><span class="pi">:</span> <span class="s">vehicle</span>             <i class="conum" data-value="2"></i><b>(2)</b>
+  <span class="na">template</span><span class="pi">:</span>                    <i class="conum" data-value="3"></i><b>(3)</b>
+    <span class="na">metadata</span><span class="pi">:</span>
+      <span class="na">labels</span><span class="pi">:</span>
+        <span class="na">app</span><span class="pi">:</span> <span class="s">vehicle</span>           <i class="conum" data-value="2"></i><b>(2)</b>
+    <span class="na">spec</span><span class="pi">:</span>
+      <span class="na">containers</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">vehicle</span>
+          <span class="na">image</span><span class="pi">:</span> <span class="s">ghcr.io/htl-leonding/vehicle:2026-10-05.2</span>   <i class="conum" data-value="4"></i><b>(4)</b>
+          <span class="na">ports</span><span class="pi">:</span>
+            <span class="pi">-</span> <span class="na">containerPort</span><span class="pi">:</span> <span class="s">8080</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Anzahl der gleichen Pods</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>Am <strong>Label</strong> erkennt das Deployment seine Pods; beide Stellen müssen übereinstimmen.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>ab hier die Vorlage für jeden einzelnen Pod</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="4"></i><b>4</b></td>
+<td>das Image mit einer festen Version
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Skalieren</strong>: <code>replicas</code> ändern und neu anwenden. Das ist horizontale Skalierung (mehr
+Instanzen). Vertikal heißt: mehr Leistung für eine Instanz.</p>
+</li>
+<li>
+<p><strong>Rolling Update</strong>: Ändert sich das Image, startet Kubernetes neue Pods und beendet die
+alten erst nach und nach. Die Anwendung bleibt erreichbar.</p>
+</li>
+<li>
+<p><strong>Rollback</strong>: <code>kubectl rollout undo deployment/vehicle</code> kehrt zur vorigen Version zurück.</p>
+</li>
+<li>
+<p><strong>Strategie <code>Recreate</code></strong>: zuerst den alten Pod beenden, dann den neuen starten. Im
+Demoprojekt ist das bei PostgreSQL so, weil nie zwei Datenbankprozesse mit denselben
+Dateien arbeiten dürfen.</p>
+</li>
+</ul>
+</div></td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="title">Ein Wort, zwei Bedeutungen</div>
+<em>Deployment</em> ist im Projekt eine <strong>Tätigkeit</strong> (eine Version in einer Umgebung in
+Betrieb nehmen) und in Kubernetes ein <strong>Objekt</strong>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_service"><a class="anchor" href="#_service"></a>5.8. Service</h3>
+<div class="paragraph">
+<p>Pods kommen und gehen, und jeder neue hat eine andere Adresse. Ein <strong>Service</strong> gibt ihnen
+einen <strong>festen Namen</strong> und verteilt die Anfragen auf alle passenden Pods.</p>
+</div>
+<div class="listingblock">
+<div class="title">vehicle-service.yaml</div>
+<div class="content">
+<pre class="rouge highlight"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">v1</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">Service</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">vehicle</span>          <i class="conum" data-value="1"></i><b>(1)</b>
+<span class="na">spec</span><span class="pi">:</span>
+  <span class="na">selector</span><span class="pi">:</span>
+    <span class="na">app</span><span class="pi">:</span> <span class="s">vehicle</span>         <i class="conum" data-value="2"></i><b>(2)</b>
+  <span class="na">ports</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">port</span><span class="pi">:</span> <span class="s">80</span>           <i class="conum" data-value="3"></i><b>(3)</b>
+      <span class="na">targetPort</span><span class="pi">:</span> <span class="s">8080</span>   <i class="conum" data-value="4"></i><b>(4)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>der Name, unter dem andere Pods ihn erreichen: <code>http://vehicle</code></td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>alle Pods mit diesem Label gehören dazu</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>der Port des Service</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="4"></i><b>4</b></td>
+<td>der Port, auf dem das Programm im Container hört</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Darum steht in der Konfiguration des Backends <code>jdbc:postgresql://postgres:5432/db</code>:
+<code>postgres</code> ist der Name des Service der Datenbank.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Typ</th>
+<th class="tableblock halign-left valign-top">Erreichbar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ClusterIP</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nur innerhalb des Clusters. Das ist der Standard und für Datenbanken richtig.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NodePort</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">zusätzlich von außen über einen Port jedes Nodes (normalerweise 30000 bis 32767)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LoadBalancer</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">zusätzlich über eine eigene externe Adresse, die der Cloud-Anbieter bereitstellt</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_ingress"><a class="anchor" href="#_ingress"></a>5.9. Ingress</h3>
+<div class="paragraph">
+<p>Ein <strong>Ingress</strong> leitet HTTP- und HTTPS-Anfragen von außen nach <strong>Hostname und Pfad</strong> an
+Services weiter. So teilen sich viele Anwendungen eine Adresse, und HTTPS wird an einer
+Stelle erledigt.</p>
+</div>
+<div class="listingblock">
+<div class="title">vehicle-ingress.yaml (Hostname als Platzhalter)</div>
+<div class="content">
+<pre class="rouge highlight"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">networking.k8s.io/v1</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">Ingress</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">vehicle</span>
+<span class="na">spec</span><span class="pi">:</span>
+  <span class="na">ingressClassName</span><span class="pi">:</span> <span class="s">nginx</span>            <i class="conum" data-value="1"></i><b>(1)</b>
+  <span class="na">rules</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">host</span><span class="pi">:</span> <span class="s">vehicle.example.org</span>      <i class="conum" data-value="2"></i><b>(2)</b>
+      <span class="na">http</span><span class="pi">:</span>
+        <span class="na">paths</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="na">path</span><span class="pi">:</span> <span class="s">/</span>                  <i class="conum" data-value="3"></i><b>(3)</b>
+            <span class="na">pathType</span><span class="pi">:</span> <span class="s">Prefix</span>
+            <span class="na">backend</span><span class="pi">:</span>
+              <span class="na">service</span><span class="pi">:</span>
+                <span class="na">name</span><span class="pi">:</span> <span class="s">vehicle</span>        <i class="conum" data-value="4"></i><b>(4)</b>
+                <span class="na">port</span><span class="pi">:</span>
+                  <span class="na">number</span><span class="pi">:</span> <span class="s">80</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>welcher <strong>Ingress Controller</strong> zuständig ist</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>für diesen Hostnamen</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>und alle Pfade ab <code>/</code></td>
+</tr>
+<tr>
+<td><i class="conum" data-value="4"></i><b>4</b></td>
+<td>geht die Anfrage an diesen Service, nicht direkt an einen Pod</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Der Ingress ist nur die Regel. Ausführen muss sie ein <strong>Ingress Controller</strong>, also ein
+Reverse Proxy wie nginx oder Traefik, der im Cluster läuft. Fehlt er, bewirkt der Ingress
+nichts.</p>
+</div>
+<div class="paragraph">
+<p>Zum Ausprobieren braucht man keinen Ingress: <code>kubectl port-forward service/vehicle 8080:80</code>
+öffnet einen Tunnel vom eigenen Rechner, solange der Befehl läuft.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_configmap_und_secret"><a class="anchor" href="#_configmap_und_secret"></a>5.10. ConfigMap und Secret</h3>
+<div class="paragraph">
+<p>Dasselbe Image soll in jeder Umgebung laufen. Deshalb stehen Einstellungen nicht im Image,
+sondern in eigenen Objekten:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"></th>
+<th class="tableblock halign-left valign-top">ConfigMap</th>
+<th class="tableblock halign-left valign-top">Secret</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inhalt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">gewöhnliche Einstellungen, zB eine URL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">vertrauliche Werte, zB Passwörter und Tokens</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">In den Container kommen sie</p></td>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">als Umgebungsvariablen oder als Dateien in einem Volume</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ins Repository?</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ja</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>nein</strong>, nicht im Klartext und nicht in Base64</p></td>
+</tr>
+</tbody>
+</table>
+<div class="listingblock">
+<div class="title">Ausschnitt aus dem Container des Deployments</div>
+<div class="content">
+<pre class="rouge highlight"><code data-lang="yaml"><span class="na">env</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">QUARKUS_DATASOURCE_JDBC_URL</span>
+    <span class="na">valueFrom</span><span class="pi">:</span>
+      <span class="na">configMapKeyRef</span><span class="pi">:</span>          <i class="conum" data-value="1"></i><b>(1)</b>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">vehicle-config</span>
+        <span class="na">key</span><span class="pi">:</span> <span class="s">jdbc-url</span>
+  <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">QUARKUS_DATASOURCE_PASSWORD</span>
+    <span class="na">valueFrom</span><span class="pi">:</span>
+      <span class="na">secretKeyRef</span><span class="pi">:</span>             <i class="conum" data-value="2"></i><b>(2)</b>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">vehicle-db</span>
+        <span class="na">key</span><span class="pi">:</span> <span class="s">POSTGRES_PASSWORD</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Wert aus einer ConfigMap; im Demoprojekt steht die URL einfacher direkt als <code>value</code>
+im Deployment</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>Wert aus einem Secret, das mit <code>kubectl create secret</code> angelegt wurde</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+Die Werte in einem Secret sind <strong>Base64-codiert, nicht verschlüsselt</strong>. Jeder kann
+sie zurückrechnen. Schutz entsteht erst dadurch, dass nur Berechtigte das Secret lesen
+dürfen und der Cluster es verschlüsselt speichert.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Ändert sich ein Wert, der als Umgebungsvariable gesetzt ist, merkt das ein laufender Pod
+nicht. Er muss neu gestartet werden: <code>kubectl rollout restart deployment/vehicle</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_speicher_volume_pvc_und_pv"><a class="anchor" href="#_speicher_volume_pvc_und_pv"></a>5.11. Speicher: Volume, PVC und PV</h3>
+<div class="paragraph">
+<p>Das Dateisystem eines Containers ist vergänglich. Für Daten, die bleiben sollen, trennt
+Kubernetes <strong>Bedarf</strong> und <strong>Angebot</strong>:</p>
+</div>
+<div class="paragraph">
+<p>Pod &#8594; PersistentVolumeClaim (PVC) &#8594; PersistentVolume (PV) &#8594; Festplatte, Netzlaufwerk</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Begriff</th>
+<th class="tableblock halign-left valign-top">Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Volume</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Speicher, der in den Container eines Pods eingehängt wird. Es gibt viele Arten. Ein
+<code>emptyDir</code> zB lebt nur so lange wie der Pod, ein PVC überlebt ihn.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>PersistentVolumeClaim</strong> (PVC)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">die <strong>Anforderung</strong>: „Ich brauche 1 GiB.“ Sie gehört zur Anwendung.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>PersistentVolume</strong> (PV)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">der <strong>tatsächliche Speicher</strong> im Cluster, der die Anforderung erfüllt</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>StorageClass</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">die Art des Speichers. Über sie wird das passende PV meist automatisch angelegt.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="listingblock">
+<div class="title">postgres-pvc.yaml</div>
+<div class="content">
+<pre class="rouge highlight"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">v1</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">PersistentVolumeClaim</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">postgres-data</span>
+<span class="na">spec</span><span class="pi">:</span>
+  <span class="na">accessModes</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="s">ReadWriteOnce</span>     <i class="conum" data-value="1"></i><b>(1)</b>
+  <span class="na">resources</span><span class="pi">:</span>
+    <span class="na">requests</span><span class="pi">:</span>
+      <span class="na">storage</span><span class="pi">:</span> <span class="s">1Gi</span>      <i class="conum" data-value="2"></i><b>(2)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Nur <strong>ein Node</strong> darf das Volume zum Schreiben einhängen. <code>ReadWriteMany</code> erlaubt
+mehrere.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>so viel Speicher wird angefordert</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Im Pod wird der PVC unter <code>volumes</code> genannt und mit <code>volumeMounts</code> an einer Stelle im
+Container eingehängt. Wird der Pod ersetzt, bekommt der neue dieselben Daten. Wird der
+<strong>PVC</strong> gelöscht, sind die Daten je nach StorageClass ebenfalls weg.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="nicht-teststoff"><a class="anchor" href="#nicht-teststoff"></a>5.12. Zum Vertiefen (nicht Teststoff)</h3>
+<details>
+<summary class="title">Das Innere eines Clusters: API-Server, etcd, Scheduler, kubelet (nicht Teststoff)</summary>
+<div class="content">
+<div class="imageblock">
+<div class="content">
+<img src="images/k8s-cluster.svg" alt="k8s cluster" width="504" height="567">
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Bestandteil</th>
+<th class="tableblock halign-left valign-top">Wo</th>
+<th class="tableblock halign-left valign-top">Aufgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>API-Server</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Control Plane</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der einzige Eingang. <code>kubectl</code> und alle anderen Teile sprechen nur mit ihm.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>etcd</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Control Plane</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Datenbank des Clusters. Hier sind alle Objekte und ihr Zustand gespeichert.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Scheduler</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Control Plane</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entscheidet, auf welchem Node ein neuer Pod läuft.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Controller Manager</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Control Plane</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enthält die Regelkreise, die Soll und Ist vergleichen und ausgleichen.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kubelet</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jeder Node</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sorgt dafür, dass die Container der zugeteilten Pods laufen, und prüft ihren Zustand.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Container Runtime</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jeder Node</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Holt Images und startet Container, zB <code>containerd</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kube-proxy</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jeder Node</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Leitet Anfragen an einen Service zu einem passenden Pod.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary class="title">Init Container und Sidecar Container (nicht Teststoff)</summary>
+<div class="content">
+<div class="paragraph">
+<p>Zwei Sonderrollen eines Containers im Pod:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Init Container</dt>
+<dd>
+<p>läuft <strong>vor</strong> dem Hauptcontainer und muss erfolgreich enden, zB um auf die
+Datenbank zu warten</p>
+</dd>
+<dt class="hdlist1">Sidecar Container</dt>
+<dd>
+<p>läuft <strong>neben</strong> dem Hauptcontainer und unterstützt ihn, zB indem er die
+Logs weiterleitet</p>
+</dd>
+</dl>
+</div>
+</div>
+</details>
+<details>
+<summary class="title">StatefulSet, DaemonSet, Job und CronJob (nicht Teststoff)</summary>
+<div class="content">
+<div class="paragraph">
+<p>Nicht jede Anwendung passt zu einem Deployment:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Objekt</th>
+<th class="tableblock halign-left valign-top">Wofür</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Deployment</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anwendungen ohne eigenen Zustand; alle Pods sind austauschbar</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>StatefulSet</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anwendungen mit Zustand, zB Datenbanken mit mehreren Instanzen; jeder Pod behält seinen
+Namen (<code>db-0</code>, <code>db-1</code>) und seinen eigenen Speicher</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>DaemonSet</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">genau ein Pod auf jedem (passenden) Node, zB um Logs zu sammeln</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Job</strong>, <strong>CronJob</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">eine Aufgabe, die einmal oder nach Zeitplan läuft und dann endet, zB ein Backup</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary class="title">Namespace (nicht Teststoff)</summary>
+<div class="content">
+<div class="paragraph">
+<p>Ein <strong>Namespace</strong> unterteilt einen Cluster in getrennte Bereiche, zB für Teams oder
+Umgebungen. In der LeoCloud hat jede Person ihren eigenen.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Namen müssen nur innerhalb eines Namespace eindeutig sein. Zwei Personen können beide
+einen Service <code>postgres</code> haben.</p>
+</li>
+<li>
+<p>Rechte und Obergrenzen für CPU und Speicher lassen sich pro Namespace vergeben.</p>
+</li>
+<li>
+<p>Einen Service in einem anderen Namespace erreicht man mit <code>&lt;service&gt;.&lt;namespace&gt;</code>.</p>
+</li>
+<li>
+<p>Nodes und PersistentVolumes gehören zu keinem Namespace, sondern zum ganzen Cluster.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<details>
+<summary class="title">Probes und Ressourcen (nicht Teststoff)</summary>
+<div class="content">
+<div class="paragraph">
+<p>Ob der Prozess läuft, sagt noch nicht, ob die Anwendung arbeitet. Das kubelet prüft es mit
+<strong>Probes</strong>:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Probe</th>
+<th class="tableblock halign-left valign-top">Frage</th>
+<th class="tableblock halign-left valign-top">Wenn sie fehlschlägt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Readiness</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kann der Container Anfragen annehmen?</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Pod bekommt vom Service keine Anfragen mehr. <strong>Kein</strong> Neustart.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Liveness</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Arbeitet der Container noch, oder hängt er?</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Container wird neu gestartet.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Startup</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ist die Anwendung fertig gestartet?</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Container wird neu gestartet. Bis zum ersten Erfolg ruhen die beiden anderen Probes.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="listingblock">
+<div class="title">Ausschnitt aus dem Container des Deployments</div>
+<div class="content">
+<pre class="rouge highlight"><code data-lang="yaml"><span class="na">readinessProbe</span><span class="pi">:</span>
+  <span class="na">httpGet</span><span class="pi">:</span>
+    <span class="na">path</span><span class="pi">:</span> <span class="s">/vehicle</span>
+    <span class="na">port</span><span class="pi">:</span> <span class="m">8080</span>
+  <span class="na">periodSeconds</span><span class="pi">:</span> <span class="m">5</span>
+<span class="na">resources</span><span class="pi">:</span>
+  <span class="na">requests</span><span class="pi">:</span>            <i class="conum" data-value="1"></i><b>(1)</b>
+    <span class="na">cpu</span><span class="pi">:</span> <span class="s">100m</span>          <i class="conum" data-value="2"></i><b>(2)</b>
+    <span class="na">memory</span><span class="pi">:</span> <span class="s">256Mi</span>
+  <span class="na">limits</span><span class="pi">:</span>              <i class="conum" data-value="3"></i><b>(3)</b>
+    <span class="na">cpu</span><span class="pi">:</span> <span class="s2">"</span><span class="s">1"</span>
+    <span class="na">memory</span><span class="pi">:</span> <span class="s">512Mi</span></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>so viel wird reserviert; danach wählt der Scheduler den Node</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>100 Millicores, also ein Zehntel eines CPU-Kerns</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>die Obergrenze: Bei der CPU wird gebremst, beim Speicher wird der Container beendet
+(<code>OOMKilled</code>)</td>
+</tr>
+</table>
+</div>
+</div>
+</details>
+<details>
+<summary class="title">Wann holt Kubernetes ein neues Image? (nicht Teststoff)</summary>
+<div class="content">
+<div class="paragraph">
+<p>Das steuert <code>imagePullPolicy</code>:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Wert</th>
+<th class="tableblock halign-left valign-top">Verhalten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Always</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bei jedem Start eines Containers wird die Registry gefragt. Geladen wird nur, was sich
+geändert hat. Das ist der Standard, wenn der Tag <code>latest</code> ist oder fehlt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IfNotPresent</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Geladen wird nur, wenn der Node das Image noch nicht hat. Das ist der Standard bei jedem
+anderen Tag.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Never</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Es wird nie geladen.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Ein neues Image in der Registry allein bewirkt <strong>nichts</strong>, auch nicht mit <code>latest</code>. Es muss
+erst ein neuer Pod starten. Der saubere Weg: jedes Image bekommt einen neuen Tag, und der
+Tag im Deployment wird geändert. Das löst das Rolling Update aus.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title">Von Docker Compose zu Kubernetes (nicht Teststoff)</summary>
+<div class="content">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Docker Compose</th>
+<th class="tableblock halign-left valign-top">Kubernetes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compose.yaml</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Manifeste</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Eintrag unter <code>services</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deployment <strong>und</strong> Service</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name des Dienstes als Adresse</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name des Service</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ports</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Service vom Typ <code>NodePort</code> oder Ingress</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>environment</code>, <code>.env</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ConfigMap und Secret</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">benanntes Volume</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PersistentVolumeClaim</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>healthcheck</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Probes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>docker compose up -d</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kubectl apply -f &lt;Datei oder Verzeichnis&gt;</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary class="title">Befehle und Fehlersuche (nicht Teststoff)</summary>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="bash">kubectl config current-context          <span class="c"># Mit welchem Cluster spreche ich?</span>
+kubectl apply <span class="nt">-f</span> vehicle.yaml           <span class="c"># Sollzustand anwenden</span>
+kubectl get pods                        <span class="c"># Was läuft?</span>
+kubectl get deployment,service,ingress,pvc
+kubectl describe pod &lt;name&gt;             <span class="c"># Warum läuft es nicht? (Events am Ende)</span>
+kubectl logs &lt;name&gt;                     <span class="c"># Was sagt das Programm?</span>
+kubectl <span class="nb">exec</span> <span class="nt">-it</span> &lt;name&gt; <span class="nt">--</span> bash         <span class="c"># Shell im Container</span>
+kubectl rollout status deployment/vehicle
+kubectl delete <span class="nt">-f</span> vehicle.yaml          <span class="c"># alles aus der Datei löschen</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Bei Fehlern immer in dieser Reihenfolge fragen: <code>get</code>, <code>describe</code>, <code>logs</code>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Was man sieht</th>
+<th class="tableblock halign-left valign-top">Ursache</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ImagePullBackOff</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Image ist nicht ladbar: falscher Name oder Tag, oder die Registry verlangt eine
+Anmeldung.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CrashLoopBackOff</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Programm startet und endet immer wieder, zB weil eine Einstellung fehlt. Weiter mit
+<code>logs</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Pending</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Pod hat noch keinen Node, zB weil CPU oder Speicher nicht reichen oder der PVC nicht
+erfüllt ist. Weiter mit <code>describe</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Running</code>, aber <code>0/1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Readiness Probe schlägt fehl.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pods laufen, der Service antwortet nicht</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der <code>selector</code> passt nicht zum Label, oder der <code>targetPort</code> ist falsch. Weiter mit
+<code>kubectl describe service</code>, Zeile <code>Endpoints</code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+<div class="sect2">
+<h3 id="_wo_es_steht_2"><a class="anchor" href="#_wo_es_steht_2"></a>5.13. Wo es steht</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Stoff</th>
+<th class="tableblock halign-left valign-top">Wo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Orchestrierung, Cluster, Node, Pod</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/minikube-basics/index.html" target="_blank" rel="noopener">Container orchestration, first look</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deployment, Skalieren</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/minikube-deploy/index.html" target="_blank" rel="noopener">Running an application on the orchestrator</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Service, Ports, Zugriff von außen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/minikube-services/index.html" target="_blank" rel="noopener">Reaching an application from outside</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Speicher</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="index.html#_2026_10_05">Lecture Notes 2026-10-05</a><br>
+<a href="https://quarkus-seminar.github.io/2024-lab-minikube-pvc/" target="_blank" rel="noopener">Lab: minikube mit PVC und Datenbank</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das ganze Beispiel mit Ingress, Secret und PVC</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/2627-5ahitm/ai-cloud-demo/tree/main/apps/vehicle" target="_blank" rel="noopener">Demoprojekt: vehicle.yaml und postgres.yaml</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zum Nachschlagen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://kubernetes.io/docs/concepts/" target="_blank" rel="noopener">Kubernetes-Dokumentation: Concepts</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zum Üben</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://htl-leonding-college.github.io/fragenkatalog/#_kubernetes" target="_blank" rel="noopener">Fragenkatalog: Kubernetes</a><br>
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/minikube-basics/questions.html" target="_blank" rel="noopener">Fragen zu Cluster und Pod</a><br>
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/minikube-deploy/questions.html" target="_blank" rel="noopener">Fragen zum Deployment</a><br>
+<a href="https://htl-leonding-college.github.io/curriculum-syp3/modules/minikube-services/questions.html" target="_blank" rel="noopener">Fragen zum Service</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.0.0<br>
-Last updated 2026-12-18 10:52:22 UTC
+Version 1.1.0<br>
+Last updated 2026-12-19 08:27:16 UTC
 </div>
 </div>
 </body>
