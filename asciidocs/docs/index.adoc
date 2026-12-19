@@ -232,7 +232,8 @@ leoclout auth login
 ----
 
 * Wann entscheidet sich k8s beim `docker pull` ein neues Image zu ziehen
-** wenn tag = `latest` und `Imagepullpolicy=Always`
+** wenn `imagePullPolicy: Always` gilt: Dann fragt k8s bei jedem Start eines Containers die Registry, egal welcher Tag
+** `Always` ist die Voreinstellung, wenn der Tag `latest` ist oder fehlt. Bei jedem anderen Tag ist es `IfNotPresent`: Das Image wird nur geladen, wenn der Node es noch nicht hat.
 
 
 
