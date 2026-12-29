@@ -17,7 +17,10 @@ endif::backend-html5[]
 
 TIP: link:testvorbereitung.html[Testvorbereitung: UML, Pflichtenheft, KI-Agenten, Docker, Kubernetes]
 
+[#mitschrift-2026-09-16]
 == 2026-09-16 [Hanan Mehic]
+
+NOTE: Mitschrift eines Mitglieds der Klasse, am 2026-12-29 durchgesehen und an einigen Stellen korrigiert.
 
 Ein Vorgehensmodell sagt, in welcher Reihenfolge man in einem Projekt arbeitet.
 Es legt fest, wann geplant, wann gebaut und wann geprüft wird.
@@ -44,14 +47,16 @@ Eine Phase nach der anderen. Eine Phase ist fertig, bevor die nächste startet.
 * Nachteil: Änderungen am Ende sind teuer, weil man zurück in frühere Phasen muss.
 * Fehler im Entwurf fallen erst spät auf.
 * Passt nur, wenn die Anforderungen von Anfang an feststehen.
+* Das Testen ist am Tafelbild nicht eigens eingezeichnet. Es kommt nach der Implementierung und vor dem Betrieb.
 
 === RUP (Rational Unified Process)
 
-Am Tafelbild sind die Kästen versetzt und überlappen sich. Genau das ist der Punkt:
-die Phasen laufen nicht streng nacheinander.
+Am Tafelbild sind die Kästen versetzt: Das System entsteht in mehreren Durchläufen, nicht in
+einem einzigen wie beim Wasserfall.
 
 * Vier Phasen: Inception, Elaboration, Construction, Transition.
-* Die Phasen überlappen sich und werden mehrmals durchlaufen (iterativ).
+* Die Phasen folgen aufeinander, und jede endet mit einem Meilenstein.
+* Innerhalb der Phasen gibt es Iterationen. In jeder Iteration wird analysiert, entworfen, programmiert und getestet. Diese Tätigkeiten (Disziplinen) überlappen sich, nicht die Phasen.
 * Risiken werden früh angegangen, nicht erst am Schluss.
 * Die Architektur steht im Mittelpunkt.
 
@@ -60,10 +65,11 @@ die Phasen laufen nicht streng nacheinander.
 * Die Arbeit läuft in kurzen *Sprints*, zum Beispiel zwei Wochen.
 * Im *Product Backlog* stehen alle Wünsche, nach Wichtigkeit sortiert.
 * Jeder Sprint liefert ein *Inkrement*: etwas, das man benutzen kann.
-* Nach jedem Sprint gibt es Review und Feedback, danach wird neu priorisiert.
+* Am Ende jedes Sprints gibt es das Review mit Feedback zum Produkt und die Retrospektive zur Zusammenarbeit. Danach wird neu priorisiert.
 
 NOTE: Scrum garantiert kein gutes Produkt. Es sorgt nur dafür, dass man früh und oft merkt, wenn etwas falsch läuft.
 
+[#mitschrift-sdd]
 === Spec-Driven Development (SDD)
 
 . *Spec schreiben:* Was soll rauskommen? Welche Grenzen gibt es? Woran messe ich das Ergebnis?
@@ -82,16 +88,20 @@ IMPORTANT: Die Spec ist die Quelle der Wahrheit -- nicht die KI und nicht die ei
 |Modell |Ablauf |Änderungen unterwegs
 
 |Wasserfall |streng nacheinander |teuer
-|RUP |Phasen überlappen, mehrere Durchläufe |eingeplant
+|RUP |vier Phasen mit mehreren Iterationen |eingeplant
 |Scrum |kurze Sprints |nach jedem Sprint möglich
 |SDD |Spec -> bauen -> prüfen |Spec ändern, neu bauen lassen
 |===
 
-== 2026-09-21 [Hanan Mehic]
+[#mitschrift-2026-09-21]
+== 2026-09-21 und 2026-09-22 [Hanan Mehic]
+
+NOTE: Mitschrift eines Mitglieds der Klasse, am 2026-12-29 durchgesehen und an einigen Stellen korrigiert.
 
 === Tokens und "Thinking"
 
-
+.Tafelbild: Memory/Wissen, Context
+image::tafelbild/tokens-thinking.png[Tokens und Thinking am Tafelbild, 700]
 
 Eine KI *denkt nicht*. Sie sagt voraus, welches Token als Nächstes am besten passt.
 
@@ -103,19 +113,21 @@ Eine KI *denkt nicht*. Sie sagt voraus, welches Token als Nächstes am besten pa
 .Die KI sucht den tiefsten Punkt in der Landschaft. Dort liegt die perfekte Antwort.
 image::tafelbild/3d-landschaft.png[Landschaft mit der perfekten Antwort, 700]
 
-Die Kurve ist ein Bild für die Suche nach der Antwort. Die roten Punkte sind Stellen, an
-denen die KI hängen bleibt: lokal sieht es gut aus, aber es ist nicht der tiefste Punkt.
-Ein "Thinking"-Modell sucht weiter und landet eher unten.
+Die Kurve ist nur ein Bild für die Suche nach der Antwort. Der rote Punkt rollt vom Hügel ins
+nächste Tal und kann dort hängen bleiben: lokal sieht es gut aus, aber es ist nicht der tiefste
+Punkt. Ein "Thinking"-Modell sucht weiter, kommt über den nächsten Hügel und landet eher bei der
+perfekten Antwort. Eine Garantie dafür gibt es nicht.
 
 === Context Window
 
-
+.Tafelbild: Tokens, Context Window und Regeln
+image::tafelbild/context-window.png[Context Window am Tafelbild, 700]
 
 Die KI ist *zustandslos*. Sie erinnert sich an nichts. Bei jeder Anfrage wird der komplette
 Context noch einmal mitgeschickt.
 
 * Ein Token ist ungefähr ein Dreiviertel-Wort.
-* Beispiel: `kubectl apply -f deployment.yaml` sind 7 Tokens.
+* Beispiel: `kubectl apply -f deployment.yaml` sind etwa 7 Tokens (je nach Modell verschieden).
 * Das Context Window ist das Limit für alles zusammen: Anweisungen + Verlauf + Eingabe + Antwort.
 * Aktuelle Agenten schaffen etwa 1M Tokens.
 * Die KI beachtet *Anfang und Ende* am stärksten. Die Mitte geht unter.
@@ -129,9 +141,10 @@ Context noch einmal mitgeschickt.
 
 === Woher der Agent sein Wissen holt
 
+.Tafelbild: die Wissensquellen
+image::tafelbild/memory-quellen.png[Wissensquellen am Tafelbild, 700]
 
-
-Reihenfolge wie am Tafelbild -- von oben nach unten wird nachgeschaut:
+Reihenfolge wie am Tafelbild, das Wichtigste zuerst. `CLAUDE.md` und der Anfang des Memorys werden beim Start in den Context geladen, der Rest erst bei Bedarf:
 
 [cols="1,2,4", options="header"]
 |===
@@ -150,30 +163,32 @@ Zum Memory:
 
 * Memory ist projektbezogen und liegt in einem eigenen Verzeichnis.
 * Memory muss *klein* bleiben. Wird es zu groß, liest der Agent nicht mehr alles und vergisst Dinge.
-* Bei *Worktrees* liegt das Arbeitsverzeichnis woanders -- das Memory ist dann weg.
+* Bei *Worktrees* kommt es auf das Werkzeug an: Claude Code verwendet für alle Worktrees eines Repos dasselbe Memory (https://code.claude.com/docs/en/memory[Dokumentation^]). Notizen, die nicht committet im Arbeitsverzeichnis liegen, fehlen dagegen im neuen Worktree.
 * Auch die Commit-History ist Wissen. Dafür darf man aber nicht von Hand committen.
 
 === Skills, Commands, Rules, Tools und MCP
 
-
+.Tafelbild: Skills, Commands, Rules, Tools und MCP
+image::tafelbild/skills-commands-tools.png[Skills, Commands, Rules, Tools und MCP am Tafelbild, 700]
 
 [cols="1,3", options="header"]
 |===
 |Baustein |Wofür
 
-|Skill |Anleitung, die geladen wird, sobald passende Reizwörter im Prompt vorkommen.
+|Skill |Anleitung, die geladen wird, wenn sie zur Aufgabe passt.
 |Command |Ein fester Ablauf, den man selbst startet -- für wiederkehrende Arbeiten.
 |Rule |Vorgabe, die immer gilt.
 |Tool / MCP |Zugriff nach außen: Dateien, Shell, externe Dienste.
 |===
 
-* Im *Frontmatter* eines Skills stehen die Reizwörter. Passt eines davon, wird der Skill gelesen.
+* Im *Frontmatter* eines Skills steht eine Beschreibung mit Reizwörtern. Das Modell vergleicht sie mit der Aufgabe und entscheidet, ob es den Skill liest. Man kann ihn auch selbst aufrufen.
 * Es gibt gemeinsame Skills und projektspezifische Skills.
-* *Tools sparen Tokens.* Beispiel: Statt den ganzen Build-Output in den Context zu kippen, holt ein Tool nur die Fehlerzeilen heraus.
+* *Tools können Tokens sparen.* Beispiel: Statt den ganzen Build-Output in den Context zu kippen, holt ein Tool nur die Fehlerzeilen heraus.
 
 === TDD und Submodules
 
-
+.Tafelbild: TDD und Submodules
+image::tafelbild/tdd-submodules.png[TDD und Submodules am Tafelbild, 700]
 
 Test-Driven Development in drei Schritten:
 
