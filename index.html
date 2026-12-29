@@ -451,37 +451,55 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="details">
 <span id="author" class="author">Thomas Stütz, Christian Aberger</span><br>
 <span id="revnumber">version 1.0.0,</span>
-<span id="revdate">2026-12-19</span>
+<span id="revdate">2026-12-29</span>
 <br><span id="revremark">Lecture Notes for Courses at HTL Leonding</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#_2026_09_22">1. 2026-09-22</a>
+<li><a href="#mitschrift-2026-09-16">1. 2026-09-16 [Hanan Mehic]</a>
 <ul class="sectlevel2">
-<li><a href="#_ai_best_practise">1.1. AI Best Practise</a></li>
-<li><a href="#_context_window_management">1.2. Context &amp; Window Management</a></li>
-<li><a href="#_context_management_rules">1.3. Context Management Rules</a></li>
-<li><a href="#_prompt_engineering">1.4. Prompt Engineering</a></li>
-<li><a href="#_spec_driven_development_sdd">1.5. Spec-Driven Development (SDD)</a></li>
-<li><a href="#_key_takeaways">1.6. Key Takeaways</a></li>
+<li><a href="#_wasserfall">1.1. Wasserfall</a></li>
+<li><a href="#_rup_rational_unified_process">1.2. RUP (Rational Unified Process)</a></li>
+<li><a href="#_scrum_agil">1.3. Scrum (agil)</a></li>
+<li><a href="#mitschrift-sdd">1.4. Spec-Driven Development (SDD)</a></li>
+<li><a href="#_die_vier_modelle_im_vergleich">1.5. Die vier Modelle im Vergleich</a></li>
+</ul>
+</li>
+<li><a href="#mitschrift-2026-09-21">2. 2026-09-21 und 2026-09-22 [Hanan Mehic]</a>
+<ul class="sectlevel2">
+<li><a href="#_tokens_und_thinking">2.1. Tokens und "Thinking"</a></li>
+<li><a href="#_context_window">2.2. Context Window</a></li>
+<li><a href="#_woher_der_agent_sein_wissen_holt">2.3. Woher der Agent sein Wissen holt</a></li>
+<li><a href="#_skills_commands_rules_tools_und_mcp">2.4. Skills, Commands, Rules, Tools und MCP</a></li>
+<li><a href="#_tdd_und_submodules">2.5. TDD und Submodules</a></li>
+</ul>
+</li>
+<li><a href="#_2026_09_22">3. 2026-09-22</a>
+<ul class="sectlevel2">
+<li><a href="#_ai_best_practise">3.1. AI Best Practise</a></li>
+<li><a href="#_context_window_management">3.2. Context &amp; Window Management</a></li>
+<li><a href="#_context_management_rules">3.3. Context Management Rules</a></li>
+<li><a href="#_prompt_engineering">3.4. Prompt Engineering</a></li>
+<li><a href="#_spec_driven_development_sdd">3.5. Spec-Driven Development (SDD)</a></li>
+<li><a href="#_key_takeaways">3.6. Key Takeaways</a></li>
 <li><a href="#_wissen">Wissen</a></li>
-<li><a href="#_procedurales">1.7. Procedurales</a></li>
+<li><a href="#_procedurales">3.7. Procedurales</a></li>
 </ul>
 </li>
-<li><a href="#_2026_09_29">2. 2026-09-29</a></li>
-<li><a href="#_2026_10_05">3. 2026-10-05</a></li>
-<li><a href="#_2026_10_12">4. 2026-10-12</a></li>
-<li><a href="#_2026_10_20">5. 2026-10-20</a>
+<li><a href="#_2026_09_29">4. 2026-09-29</a></li>
+<li><a href="#_2026_10_05">5. 2026-10-05</a></li>
+<li><a href="#_2026_10_12">6. 2026-10-12</a></li>
+<li><a href="#_2026_10_20">7. 2026-10-20</a>
 <ul class="sectlevel2">
-<li><a href="#_ev_nützliche_frameworks">5.1. Ev. nützliche Frameworks</a></li>
+<li><a href="#_ev_nützliche_frameworks">7.1. Ev. nützliche Frameworks</a></li>
 </ul>
 </li>
-<li><a href="#_2026_11_24">6. 2026-11-24</a>
+<li><a href="#_2026_11_24">8. 2026-11-24</a>
 <ul class="sectlevel2">
-<li><a href="#_agentisches_programmieren_mit_loops">6.1. Agentisches Programmieren mit Loops</a></li>
-<li><a href="#_ralph_loop">6.2. Ralph-Loop</a></li>
-<li><a href="#_dream_skill">6.3. Dream Skill</a></li>
+<li><a href="#_agentisches_programmieren_mit_loops">8.1. Agentisches Programmieren mit Loops</a></li>
+<li><a href="#_ralph_loop">8.2. Ralph-Loop</a></li>
+<li><a href="#_dream_skill">8.3. Dream Skill</a></li>
 </ul>
 </li>
 </ul>
@@ -510,16 +528,527 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect1">
-<h2 id="_2026_09_22"><a class="anchor" href="#_2026_09_22"></a>1. 2026-09-22</h2>
+<h2 id="mitschrift-2026-09-16"><a class="anchor" href="#mitschrift-2026-09-16"></a>1. 2026-09-16 [Hanan Mehic]</h2>
+<div class="sectionbody">
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Mitschrift eines Mitglieds der Klasse, am 2026-12-29 durchgesehen und an einigen Stellen korrigiert.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Ein Vorgehensmodell sagt, in welcher Reihenfolge man in einem Projekt arbeitet.
+Es legt fest, wann geplant, wann gebaut und wann geprüft wird.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/tafelbild/vorgehensmodelle.png" alt="Vorgehensmodelle am Tafelbild" width="900">
+</div>
+<div class="title">Figure 1. Tafelbild: die vier Modelle nebeneinander</div>
+</div>
+<div class="sect2">
+<h3 id="_wasserfall"><a class="anchor" href="#_wasserfall"></a>1.1. Wasserfall</h3>
+<div class="paragraph">
+<p>Eine Phase nach der anderen. Eine Phase ist fertig, bevor die nächste startet.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Phase</th>
+<th class="tableblock halign-left valign-top">Was passiert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IST</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ist-Zustand aufnehmen: Was gibt es schon?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Grobentwurf: die grobe Struktur des Systems</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Feinentwurf: die Details festlegen</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IMPL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Implementierung: Code schreiben</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BW</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Betrieb und Wartung</p></td>
+</tr>
+</tbody>
+</table>
+<div class="ulist">
+<ul>
+<li>
+<p>Vorteil: einfach zu verstehen und leicht zu planen.</p>
+</li>
+<li>
+<p>Nachteil: Änderungen am Ende sind teuer, weil man zurück in frühere Phasen muss.</p>
+</li>
+<li>
+<p>Fehler im Entwurf fallen erst spät auf.</p>
+</li>
+<li>
+<p>Passt nur, wenn die Anforderungen von Anfang an feststehen.</p>
+</li>
+<li>
+<p>Das Testen ist am Tafelbild nicht eigens eingezeichnet. Es kommt nach der Implementierung und vor dem Betrieb.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_rup_rational_unified_process"><a class="anchor" href="#_rup_rational_unified_process"></a>1.2. RUP (Rational Unified Process)</h3>
+<div class="paragraph">
+<p>Am Tafelbild sind die Kästen versetzt: Das System entsteht in mehreren Durchläufen, nicht in
+einem einzigen wie beim Wasserfall.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Vier Phasen: Inception, Elaboration, Construction, Transition.</p>
+</li>
+<li>
+<p>Die Phasen folgen aufeinander, und jede endet mit einem Meilenstein.</p>
+</li>
+<li>
+<p>Innerhalb der Phasen gibt es Iterationen. In jeder Iteration wird analysiert, entworfen, programmiert und getestet. Diese Tätigkeiten (Disziplinen) überlappen sich, nicht die Phasen.</p>
+</li>
+<li>
+<p>Risiken werden früh angegangen, nicht erst am Schluss.</p>
+</li>
+<li>
+<p>Die Architektur steht im Mittelpunkt.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_scrum_agil"><a class="anchor" href="#_scrum_agil"></a>1.3. Scrum (agil)</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Die Arbeit läuft in kurzen <strong>Sprints</strong>, zum Beispiel zwei Wochen.</p>
+</li>
+<li>
+<p>Im <strong>Product Backlog</strong> stehen alle Wünsche, nach Wichtigkeit sortiert.</p>
+</li>
+<li>
+<p>Jeder Sprint liefert ein <strong>Inkrement</strong>: etwas, das man benutzen kann.</p>
+</li>
+<li>
+<p>Am Ende jedes Sprints gibt es das Review mit Feedback zum Produkt und die Retrospektive zur Zusammenarbeit. Danach wird neu priorisiert.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Scrum garantiert kein gutes Produkt. Es sorgt nur dafür, dass man früh und oft merkt, wenn etwas falsch läuft.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="mitschrift-sdd"><a class="anchor" href="#mitschrift-sdd"></a>1.4. Spec-Driven Development (SDD)</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Spec schreiben:</strong> Was soll rauskommen? Welche Grenzen gibt es? Woran messe ich das Ergebnis?</p>
+</li>
+<li>
+<p><strong>Bauen lassen:</strong> Die KI schreibt den Code.</p>
+</li>
+<li>
+<p><strong>Prüfen:</strong> Ergebnis gegen die Spec halten, nicht gegen das Bauchgefühl.</p>
+</li>
+<li>
+<p><strong>Nachbessern:</strong> Abweichungen korrigieren und wieder prüfen.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Du bist der Architekt, die KI ist der Bauarbeiter.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Die Spec ist die Quelle der Wahrheit&#8201;&#8212;&#8201;nicht die KI und nicht die eigene Erinnerung.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_die_vier_modelle_im_vergleich"><a class="anchor" href="#_die_vier_modelle_im_vergleich"></a>1.5. Die vier Modelle im Vergleich</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Modell</th>
+<th class="tableblock halign-left valign-top">Ablauf</th>
+<th class="tableblock halign-left valign-top">Änderungen unterwegs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wasserfall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">streng nacheinander</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teuer</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RUP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">vier Phasen mit mehreren Iterationen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">eingeplant</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scrum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">kurze Sprints</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nach jedem Sprint möglich</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SDD</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Spec &#8594; bauen &#8594; prüfen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Spec ändern, neu bauen lassen</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="mitschrift-2026-09-21"><a class="anchor" href="#mitschrift-2026-09-21"></a>2. 2026-09-21 und 2026-09-22 [Hanan Mehic]</h2>
+<div class="sectionbody">
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Mitschrift eines Mitglieds der Klasse, am 2026-12-29 durchgesehen und an einigen Stellen korrigiert.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_tokens_und_thinking"><a class="anchor" href="#_tokens_und_thinking"></a>2.1. Tokens und "Thinking"</h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/tafelbild/tokens-thinking.png" alt="Tokens und Thinking am Tafelbild" width="700">
+</div>
+<div class="title">Figure 2. Tafelbild: Memory/Wissen, Context</div>
+</div>
+<div class="paragraph">
+<p>Eine KI <strong>denkt nicht</strong>. Sie sagt voraus, welches Token als Nächstes am besten passt.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Next Token Predictor:</strong> Sie rät das wahrscheinlichste Muster, Token für Token.</p>
+</li>
+<li>
+<p><strong>Kein eigener Wille:</strong> Kein Gedächtnis, keine Absicht, kein echtes Verstehen.</p>
+</li>
+<li>
+<p><strong>Pattern Recognition:</strong> Sie vergleicht mit Milliarden gelernter Muster.</p>
+</li>
+<li>
+<p><strong>"Thinking"-Modelle:</strong> Sie schreiben sich Zwischenschritte auf und finden sich dadurch in der Landschaft besser zurecht.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/tafelbild/3d-landschaft.png" alt="Landschaft mit der perfekten Antwort" width="700">
+</div>
+<div class="title">Figure 3. Die KI sucht den tiefsten Punkt in der Landschaft. Dort liegt die perfekte Antwort.</div>
+</div>
+<div class="paragraph">
+<p>Die Kurve ist nur ein Bild für die Suche nach der Antwort. Der rote Punkt rollt vom Hügel ins
+nächste Tal und kann dort hängen bleiben: lokal sieht es gut aus, aber es ist nicht der tiefste
+Punkt. Ein "Thinking"-Modell sucht weiter, kommt über den nächsten Hügel und landet eher bei der
+perfekten Antwort. Eine Garantie dafür gibt es nicht.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_context_window"><a class="anchor" href="#_context_window"></a>2.2. Context Window</h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/tafelbild/context-window.png" alt="Context Window am Tafelbild" width="700">
+</div>
+<div class="title">Figure 4. Tafelbild: Tokens, Context Window und Regeln</div>
+</div>
+<div class="paragraph">
+<p>Die KI ist <strong>zustandslos</strong>. Sie erinnert sich an nichts. Bei jeder Anfrage wird der komplette
+Context noch einmal mitgeschickt.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Ein Token ist ungefähr ein Dreiviertel-Wort.</p>
+</li>
+<li>
+<p>Beispiel: <code>kubectl apply -f deployment.yaml</code> sind etwa 7 Tokens (je nach Modell verschieden).</p>
+</li>
+<li>
+<p>Das Context Window ist das Limit für alles zusammen: Anweisungen + Verlauf + Eingabe + Antwort.</p>
+</li>
+<li>
+<p>Aktuelle Agenten schaffen etwa 1M Tokens.</p>
+</li>
+<li>
+<p>Die KI beachtet <strong>Anfang und Ende</strong> am stärksten. Die Mitte geht unter.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Context Management Rules</div>
+<ul>
+<li>
+<p>Wichtiges an den Anfang und ans Ende schreiben.</p>
+</li>
+<li>
+<p>Nicht das ganze Repo reinkippen, sondern nur die relevanten Stellen.</p>
+</li>
+<li>
+<p>Bei einem neuen Thema einen neuen Chat starten.</p>
+</li>
+<li>
+<p>Billige Modelle (Haiku) für die Fleißarbeit: Brownfield-Code lesen, Websuche.</p>
+</li>
+<li>
+<p>Für lange Aufgaben einen Skill für den Continuation Prompt nutzen.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_woher_der_agent_sein_wissen_holt"><a class="anchor" href="#_woher_der_agent_sein_wissen_holt"></a>2.3. Woher der Agent sein Wissen holt</h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/tafelbild/memory-quellen.png" alt="Wissensquellen am Tafelbild" width="700">
+</div>
+<div class="title">Figure 5. Tafelbild: die Wissensquellen</div>
+</div>
+<div class="paragraph">
+<p>Reihenfolge wie am Tafelbild, das Wichtigste zuerst. <code>CLAUDE.md</code> und der Anfang des Memorys werden beim Start in den Context geladen, der Rest erst bei Bedarf:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 28.5714%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Nr.</th>
+<th class="tableblock halign-left valign-top">Quelle</th>
+<th class="tableblock halign-left valign-top">Wofür</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Context</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Alles, was gerade in der Unterhaltung steht.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CLAUDE.md</code> / <code>AGENTS.md</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Projektregeln, die immer mitgelesen werden.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Memory</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kurze, wiederverwendbare Notizen zum Projekt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>openspec/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Spezifikation: Anforderungen und Akzeptanzkriterien.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>src/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Quellcode.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<code>src/</code> ist am Tafelbild durchgestrichen. Quellcode ist eine schlechte Wissensquelle&#8201;&#8212;&#8201;er verwirrt den Agent mehr, als er hilft. Erst beim Apply reinschauen.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Zum Memory:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Memory ist projektbezogen und liegt in einem eigenen Verzeichnis.</p>
+</li>
+<li>
+<p>Memory muss <strong>klein</strong> bleiben. Wird es zu groß, liest der Agent nicht mehr alles und vergisst Dinge.</p>
+</li>
+<li>
+<p>Bei <strong>Worktrees</strong> kommt es auf das Werkzeug an: Claude Code verwendet für alle Worktrees eines Repos dasselbe Memory (<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Dokumentation</a>). Notizen, die nicht committet im Arbeitsverzeichnis liegen, fehlen dagegen im neuen Worktree.</p>
+</li>
+<li>
+<p>Auch die Commit-History ist Wissen. Dafür darf man aber nicht von Hand committen.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_skills_commands_rules_tools_und_mcp"><a class="anchor" href="#_skills_commands_rules_tools_und_mcp"></a>2.4. Skills, Commands, Rules, Tools und MCP</h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/tafelbild/skills-commands-tools.png" alt="Skills" width="Commands" height="Rules">
+</div>
+<div class="title">Figure 6. Tafelbild: Skills, Commands, Rules, Tools und MCP</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Baustein</th>
+<th class="tableblock halign-left valign-top">Wofür</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Skill</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anleitung, die geladen wird, wenn sie zur Aufgabe passt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Command</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein fester Ablauf, den man selbst startet&#8201;&#8212;&#8201;für wiederkehrende Arbeiten.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rule</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vorgabe, die immer gilt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tool / MCP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zugriff nach außen: Dateien, Shell, externe Dienste.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="ulist">
+<ul>
+<li>
+<p>Im <strong>Frontmatter</strong> eines Skills steht eine Beschreibung mit Reizwörtern. Das Modell vergleicht sie mit der Aufgabe und entscheidet, ob es den Skill liest. Man kann ihn auch selbst aufrufen.</p>
+</li>
+<li>
+<p>Es gibt gemeinsame Skills und projektspezifische Skills.</p>
+</li>
+<li>
+<p><strong>Tools können Tokens sparen.</strong> Beispiel: Statt den ganzen Build-Output in den Context zu kippen, holt ein Tool nur die Fehlerzeilen heraus.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_tdd_und_submodules"><a class="anchor" href="#_tdd_und_submodules"></a>2.5. TDD und Submodules</h3>
+<div class="imageblock">
+<div class="content">
+<img src="images/tafelbild/tdd-submodules.png" alt="TDD und Submodules am Tafelbild" width="700">
+</div>
+<div class="title">Figure 7. Tafelbild: TDD und Submodules</div>
+</div>
+<div class="paragraph">
+<p>Test-Driven Development in drei Schritten:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Rot:</strong> Test schreiben. Er muss fehlschlagen&#8201;&#8212;&#8201;der Code fehlt ja noch.</p>
+</li>
+<li>
+<p><strong>Grün:</strong> Das Minimalste schreiben, damit der Test durchläuft. Nicht mehr.</p>
+</li>
+<li>
+<p><strong>Refactor:</strong> Code aufräumen, die Tests bleiben grün.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Zwei Regeln:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Beim Test schreiben wird <strong>kein</strong> Produktivcode geändert.</p>
+</li>
+<li>
+<p>Beim Produktivcode schreiben wird <strong>kein</strong> Test geändert.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Skills, Commands und Rules liegen in einem eigenen Überrepo und werden als <strong>Git-Submodule</strong> in die Projekte eingebunden. So kann man sie in mehreren Repos verwenden.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_2026_09_22"><a class="anchor" href="#_2026_09_22"></a>3. 2026-09-22</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_ai_best_practise"><a class="anchor" href="#_ai_best_practise"></a>1.1. AI Best Practise</h3>
+<h3 id="_ai_best_practise"><a class="anchor" href="#_ai_best_practise"></a>3.1. AI Best Practise</h3>
 <div class="sect3">
-<h4 id="_tokens_thinking"><a class="anchor" href="#_tokens_thinking"></a>1.1.1. Tokens &amp; "Thinking"</h4>
+<h4 id="_tokens_thinking"><a class="anchor" href="#_tokens_thinking"></a>3.1.1. Tokens &amp; "Thinking"</h4>
 
 </div>
 <div class="sect3">
-<h4 id="_what_thinking_means"><a class="anchor" href="#_what_thinking_means"></a>1.1.2. What "Thinking" Means</h4>
+<h4 id="_what_thinking_means"><a class="anchor" href="#_what_thinking_means"></a>3.1.2. What "Thinking" Means</h4>
 <div class="ulist">
 <ul>
 <li>
@@ -538,7 +1067,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect3">
-<h4 id="_tokens_explained"><a class="anchor" href="#_tokens_explained"></a>1.1.3. Tokens Explained</h4>
+<h4 id="_tokens_explained"><a class="anchor" href="#_tokens_explained"></a>3.1.3. Tokens Explained</h4>
 <div class="ulist">
 <ul>
 <li>
@@ -562,7 +1091,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_context_window_management"><a class="anchor" href="#_context_window_management"></a>1.2. Context &amp; Window Management</h3>
+<h3 id="_context_window_management"><a class="anchor" href="#_context_window_management"></a>3.2. Context &amp; Window Management</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -588,7 +1117,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_context_management_rules"><a class="anchor" href="#_context_management_rules"></a>1.3. Context Management Rules</h3>
+<h3 id="_context_management_rules"><a class="anchor" href="#_context_management_rules"></a>3.3. Context Management Rules</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -607,9 +1136,9 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_prompt_engineering"><a class="anchor" href="#_prompt_engineering"></a>1.4. Prompt Engineering</h3>
+<h3 id="_prompt_engineering"><a class="anchor" href="#_prompt_engineering"></a>3.4. Prompt Engineering</h3>
 <div class="sect3">
-<h4 id="_prompt_engineering_basics"><a class="anchor" href="#_prompt_engineering_basics"></a>1.4.1. Prompt Engineering: Basics</h4>
+<h4 id="_prompt_engineering_basics"><a class="anchor" href="#_prompt_engineering_basics"></a>3.4.1. Prompt Engineering: Basics</h4>
 <div class="ulist">
 <ul>
 <li>
@@ -625,7 +1154,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect3">
-<h4 id="_prompt_engineering_advanced"><a class="anchor" href="#_prompt_engineering_advanced"></a>1.4.2. Prompt Engineering: Advanced</h4>
+<h4 id="_prompt_engineering_advanced"><a class="anchor" href="#_prompt_engineering_advanced"></a>3.4.2. Prompt Engineering: Advanced</h4>
 <div class="ulist">
 <ul>
 <li>
@@ -645,12 +1174,12 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_spec_driven_development_sdd"><a class="anchor" href="#_spec_driven_development_sdd"></a>1.5. Spec-Driven Development (SDD)</h3>
+<h3 id="_spec_driven_development_sdd"><a class="anchor" href="#_spec_driven_development_sdd"></a>3.5. Spec-Driven Development (SDD)</h3>
 <div class="paragraph">
 <p>Architecting software with AI as the builder.</p>
 </div>
 <div class="sect3">
-<h4 id="_spec_driven_principles_sdd_architecting_software_with_ai_as_the_builder"><a class="anchor" href="#_spec_driven_principles_sdd_architecting_software_with_ai_as_the_builder"></a>1.5.1. Spec-Driven Principles (SDD) - Architecting Software with AI as the Builder</h4>
+<h4 id="_spec_driven_principles_sdd_architecting_software_with_ai_as_the_builder"><a class="anchor" href="#_spec_driven_principles_sdd_architecting_software_with_ai_as_the_builder"></a>3.5.1. Spec-Driven Principles (SDD) - Architecting Software with AI as the Builder</h4>
 <div class="ulist">
 <ul>
 <li>
@@ -669,7 +1198,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect3">
-<h4 id="_the_sdd_workflow"><a class="anchor" href="#_the_sdd_workflow"></a>1.5.2. The SDD Workflow</h4>
+<h4 id="_the_sdd_workflow"><a class="anchor" href="#_the_sdd_workflow"></a>3.5.2. The SDD Workflow</h4>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 25%;">
@@ -709,7 +1238,7 @@ The spec is your source of truth&#8201;&#8212;&#8201;not the AI, not your assump
 </div>
 </div>
 <div class="sect2">
-<h3 id="_key_takeaways"><a class="anchor" href="#_key_takeaways"></a>1.6. Key Takeaways</h3>
+<h3 id="_key_takeaways"><a class="anchor" href="#_key_takeaways"></a>3.6. Key Takeaways</h3>
 <div class="quoteblock">
 <blockquote>
 "AI doesn&#8217;t think. It predicts. Your job is to think for it."
@@ -843,7 +1372,7 @@ eher verwirrend für den agent</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_procedurales"><a class="anchor" href="#_procedurales"></a>1.7. Procedurales</h3>
+<h3 id="_procedurales"><a class="anchor" href="#_procedurales"></a>3.7. Procedurales</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -900,7 +1429,7 @@ Alle skills and rules werden in einem git-submodule "agents-and-skills" gespeich
 </div>
 </div>
 <div class="sect1">
-<h2 id="_2026_09_29"><a class="anchor" href="#_2026_09_29"></a>2. 2026-09-29</h2>
+<h2 id="_2026_09_29"><a class="anchor" href="#_2026_09_29"></a>4. 2026-09-29</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>tmux new -s devbox</p>
@@ -929,7 +1458,7 @@ Alle skills and rules werden in einem git-submodule "agents-and-skills" gespeich
 </div>
 </div>
 <div class="sect1">
-<h2 id="_2026_10_05"><a class="anchor" href="#_2026_10_05"></a>3. 2026-10-05</h2>
+<h2 id="_2026_10_05"><a class="anchor" href="#_2026_10_05"></a>5. 2026-10-05</h2>
 <div class="sectionbody">
 <div class="ulist">
 <ul>
@@ -995,7 +1524,7 @@ leoclout auth login</pre>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_2026_10_12"><a class="anchor" href="#_2026_10_12"></a>4. 2026-10-12</h2>
+<h2 id="_2026_10_12"><a class="anchor" href="#_2026_10_12"></a>6. 2026-10-12</h2>
 <div class="sectionbody">
 <div class="listingblock">
 <div class="content">
@@ -1012,7 +1541,7 @@ leoclout auth login</pre>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_2026_10_20"><a class="anchor" href="#_2026_10_20"></a>5. 2026-10-20</h2>
+<h2 id="_2026_10_20"><a class="anchor" href="#_2026_10_20"></a>7. 2026-10-20</h2>
 <div class="sectionbody">
 <div class="ulist">
 <ul>
@@ -1054,7 +1583,7 @@ leoclout auth login</pre>
 </ul>
 </div>
 <div class="sect2">
-<h3 id="_ev_nützliche_frameworks"><a class="anchor" href="#_ev_nützliche_frameworks"></a>5.1. Ev. nützliche Frameworks</h3>
+<h3 id="_ev_nützliche_frameworks"><a class="anchor" href="#_ev_nützliche_frameworks"></a>7.1. Ev. nützliche Frameworks</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1069,10 +1598,10 @@ leoclout auth login</pre>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_2026_11_24"><a class="anchor" href="#_2026_11_24"></a>6. 2026-11-24</h2>
+<h2 id="_2026_11_24"><a class="anchor" href="#_2026_11_24"></a>8. 2026-11-24</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_agentisches_programmieren_mit_loops"><a class="anchor" href="#_agentisches_programmieren_mit_loops"></a>6.1. Agentisches Programmieren mit Loops</h3>
+<h3 id="_agentisches_programmieren_mit_loops"><a class="anchor" href="#_agentisches_programmieren_mit_loops"></a>8.1. Agentisches Programmieren mit Loops</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1088,7 +1617,7 @@ leoclout auth login</pre>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_ralph_loop"><a class="anchor" href="#_ralph_loop"></a>6.2. Ralph-Loop</h3>
+<h3 id="_ralph_loop"><a class="anchor" href="#_ralph_loop"></a>8.2. Ralph-Loop</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1144,7 +1673,7 @@ you don't have a google plugin, but you have playwright-cli installed. Use this.
 </div>
 </div>
 <div class="sect2">
-<h3 id="_dream_skill"><a class="anchor" href="#_dream_skill"></a>6.3. Dream Skill</h3>
+<h3 id="_dream_skill"><a class="anchor" href="#_dream_skill"></a>8.3. Dream Skill</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1162,7 +1691,7 @@ you don't have a google plugin, but you have playwright-cli installed. Use this.
 <div id="footer">
 <div id="footer-text">
 Version 1.0.0<br>
-Last updated 2026-12-19 08:27:16 UTC
+Last updated 2026-12-29 13:22:47 UTC
 </div>
 </div>
 </body>
