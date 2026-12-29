@@ -235,7 +235,7 @@ NOTE: Skills, Commands und Rules liegen in einem eigenen Überrepo und werden al
 
 * Complete Scope: System prompt + conversation history + user input + output response
 
-** GPT-4o: 1M+ tokens (~2500 pages)
+** GPT-4o: 128,000 tokens (~300 pages)
 ** Gemini: 1M+ tokens (~2500 pages)
 ** Claude: 1M+ tokens (~2500 pages)
 
@@ -322,7 +322,7 @@ TIP: Superpowers mit Design Patterns
 * Test Driven development
 
 ** Kein Produktivcode ohne roten Test vorab
-** Das Minimalste wird gemacht, damit der Test rot wird
+** Das Minimalste wird gemacht, damit der Test grün wird
 ** Rule: Beim Schreiben von Test wird kein Produktivcode geändert
 ** Rule: Beim Schreiben von Produktionscode wird kein Test geändert
 
@@ -339,7 +339,7 @@ NOTE: Vgl Harness zu Context
 * Memory:
 ** ist projektbezogen (eigenes Verzeichnis).
 ** Memory ist klein
-** bei Verwendung von *Worktrees* verschwindet das Memory, da die Worktrees in ein anderes Verzeichnis ausgelagert werden.
+** bei Verwendung von *Worktrees* kommt es auf das Werkzeug an: Claude Code verwendet für alle Worktrees eines Repos dasselbe Memory (https://code.claude.com/docs/en/memory[Dokumentation^]). Nicht committete Notizen im Arbeitsverzeichnis fehlen dagegen im neuen Worktree.
 ** Wenn das Memory zu groß wird, liest er nicht mehr das ganze Memory-File und er "vergisst" was.
 ** Will man sub-agenta haben und worktrees, dann lässt man den AI-agent träumen.
 
